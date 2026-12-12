@@ -237,6 +237,32 @@ table.vs td:first-child{font-weight:500;background:#FFFBFD}
 .kho.hide-ans .kl li:hover,.kho.hide-ans .kl li.show{color:var(--ink);text-shadow:none}
 .filter a.chip{text-decoration:none}
 .filter a.chip:not(.on){color:var(--ink)}
+/* ===== điền từ ===== */
+.gapbox{border:1.5px dashed var(--line);border-radius:12px;padding:14px 16px;background:#FFFEF4;line-height:2.1}
+.gterm{font-weight:500;margin-bottom:4px}
+.gsent{font-size:14px}
+.gapin{border:none;border-bottom:2px solid var(--ink);background:var(--yel);border-radius:6px 6px 0 0;padding:2px 8px;font-size:13.5px;max-width:100%;outline:none}
+.gapin:focus{background:#fff;box-shadow:0 0 0 2px var(--blue2)}
+.gapin::placeholder{color:var(--ink2);opacity:.7}
+.glist{margin:6px 0 0;padding-left:22px}
+.glist li{margin:4px 0}
+.gres{padding:1px 7px;border-radius:6px;border:1.5px solid}
+.gres.ok{background:var(--mint);border-color:var(--mintd)}
+.gres.no{background:#FFE3EE;border-color:var(--pinkd);text-decoration:line-through}
+.gright{color:var(--mintd);font-weight:500}
+/* ===== hộp Leitner + timeline ===== */
+.boxbar{display:flex;height:16px;border-radius:999px;overflow:hidden;border:1.5px solid var(--line)}
+.boxbar span{display:block;min-width:4px}
+.sw{display:inline-block;width:11px;height:11px;border-radius:3px;border:1px solid var(--line);margin-right:5px;vertical-align:-1px}
+.tlwrap{overflow-x:auto;margin-top:10px;border:1.5px solid var(--line2);border-radius:12px;background:#fff}
+.tlt{border-collapse:collapse;font-size:11px;min-width:100%}
+.tlt th,.tlt td{padding:4px 3px;text-align:center;border-bottom:1px solid #f1edf5;min-width:30px}
+.tlt th{font-weight:400;line-height:1.1}
+.tlt .lab{text-align:left;white-space:nowrap;padding:4px 10px;position:sticky;left:0;background:#fff;z-index:1}
+.tlt .now{background:rgba(248,204,223,.35)}
+.tl{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:6px;font-size:10.5px;border:1px solid var(--line)}
+.tl.h{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tl.r1{background:var(--pink)}.tl.r2{background:var(--yel)}.tl.r3{background:var(--blue)}.tl.r4{background:var(--mint)}
 
 </style>
 <script>window.QB=[];window.Q=function(s,lv,tag,q,o,a,e){QB.push({s:s,lv:lv,tag:tag,q:q,o:o,a:a,e:e});};window.KHO={};window.KD=function(s,t,d,nk){(KHO[s]=KHO[s]||{d:[],l:[]}).d.push({t:t,d:d,nk:!!nk});};window.KL=function(s,n,it,fk,ord){(KHO[s]=KHO[s]||{d:[],l:[]}).l.push({n:n,it:it,fk:fk||[],ord:!!ord});};</script>
@@ -2642,6 +2668,173 @@ KL("7.6","Biện pháp xây dựng nền kinh tế độc lập, tự chủ",["H
 
 </script>
 <script>
+/* ===== KHO HỌC CHẮC (BỔ SUNG): lấp các mục còn mỏng =====
+   Mục có "(mở rộng)" trong tên: không nằm trong GT 2021 hoặc cần đối chiếu với slide của lớp. */
+
+/* ---------- Bổ sung điểm lý thuyết vào trang mục ---------- */
+(function(){
+  const add = (id, pts) => { for (const c of window.THEORY) for (const s of c.sections) if (s.id === id) { s.pts = s.pts.concat(pts); return; } };
+  add("1.1", [
+    "Hai thời kỳ phát triển của các lý thuyết kinh tế: thời kỳ thứ nhất từ ==thời cổ đại đến cuối thế kỷ 18==; thời kỳ thứ hai từ ==sau thế kỷ 18 đến nay==.",
+    "Bên cạnh KTCT cổ điển Anh còn có KTCT !!tiểu tư sản!! (Sismondi, Proudhon: phê phán CNTB từ lập trường người sản xuất nhỏ) và KTCT !!tầm thường!! (Malthus, J.B. Say: mô tả bề ngoài, biện hộ cho CNTB). [Mở rộng, đối chiếu slide của lớp]",
+    "Lênin bổ sung: lý luận về ==CNTB độc quyền, độc quyền nhà nước==, lý luận KTCT thời kỳ quá độ và ==Chính sách kinh tế mới (NEP)==. Đảng ta vận dụng qua đường lối ==đổi mới 1986== và mô hình KTTT định hướng XHCN."
+  ]);
+  add("2.6", [
+    "**Phân loại thị trường (4 căn cứ):** (1) theo ==đối tượng trao đổi==: thị trường hàng hóa, thị trường dịch vụ; (2) theo ==phạm vi==: trong nước, thế giới; (3) theo ==vai trò các yếu tố==: tư liệu tiêu dùng, tư liệu sản xuất; (4) theo ==tính chất và cơ chế vận hành==: tự do, có điều tiết, cạnh tranh hoàn hảo, cạnh tranh không hoàn hảo (độc quyền).",
+    "!!Bẫy!!: 'trong nước, thế giới' là theo PHẠM VI, không phải theo đối tượng; 'tư liệu sản xuất, tư liệu tiêu dùng' là theo VAI TRÒ các yếu tố."
+  ]);
+  add("3.6", [
+    "**Tư bản cho vay:** tư bản tiền tệ ==tạm thời nhàn rỗi== cho người khác dùng để nhận lợi tức. 3 đặc điểm: (1) ==quyền sử dụng tách khỏi quyền sở hữu==; (2) là ==hàng hóa đặc biệt== (người bán không mất quyền sở hữu, giá cả là lợi tức); (3) là hình thái tư bản ==phiến diện nhất, được sùng bái nhất== (T - T').",
+    "Tỷ suất lợi tức z' = z / tư bản cho vay × 100%; ++0 < z' < p̄'++; phụ thuộc tỷ suất lợi nhuận bình quân và cung cầu tư bản cho vay."
+  ]);
+  add("4.4", [
+    "Tư bản tài chính ngày nay: chế độ tham dự được bổ sung bằng !!chế độ ủy nhiệm!!; hình thành tập đoàn tài chính đa quốc gia. Xuất khẩu tư bản: chủ thể chính là ==công ty xuyên quốc gia==, hình thức đa dạng (BOT, BT...), kết hợp với xuất khẩu hàng hóa, chuyển giao công nghệ."
+  ]);
+})();
+
+/* ---------- Chương 1 ---------- */
+KD("1.1","Hai thời kỳ phát triển của các lý thuyết kinh tế","thời kỳ thứ nhất từ {thời cổ đại đến cuối thế kỷ 18|thế kỷ 15 đến thế kỷ 17|thời cổ đại đến giữa thế kỷ 19|thế kỷ 16 đến cuối thế kỷ 19}; thời kỳ thứ hai từ {sau thế kỷ 18 đến nay|giữa thế kỷ 19 đến nay|đầu thế kỷ 20 đến nay|năm 1867 đến nay}",1);
+KD("1.1","Chủ nghĩa trọng thương: thời gian","phát triển ở {Tây Âu|Pháp|Mỹ|Nga} khoảng {thế kỷ 15 - 17|thế kỷ 17 - 18|cuối thế kỷ 17 - nửa đầu 19|giữa thế kỷ 19}",1);
+KD("1.1","Chủ nghĩa trọng nông: nơi phát triển","phát triển chủ yếu ở {Pháp|Anh|Tây Ban Nha|Đức}, đại biểu tiêu biểu là {F. Quesnay|T. Mun|D. Ricardo|J.B. Say}",1);
+KD("1.1","A. Smith","tác giả {Của cải của các dân tộc (1776)|Tư bản (1867)|Chuyên luận về kinh tế chính trị (1615)|Biểu kinh tế (1758)}; nổi tiếng với tư tưởng {bàn tay vô hình|sản phẩm thuần túy|giá trị thặng dư|lợi nhuận bình quân}",1);
+KD("1.1","D. Ricardo","là {người hoàn tất|người khởi đầu|người phê phán từ lập trường tiểu tư sản|người sáng lập chủ nghĩa trọng nông} KTCT tư sản cổ điển Anh",1);
+KD("1.1","W. Petty","được coi là người {đầu tiên đặt nền móng cho lý thuyết giá trị lao động|hoàn tất KTCT tư sản cổ điển Anh|sáng lập chủ nghĩa trọng nông|đặt ra thuật ngữ kinh tế chính trị}",1);
+KD("1.1","Phát hiện của C. Mác làm nền cho học thuyết giá trị thặng dư","là {tính hai mặt của lao động sản xuất hàng hóa|bàn tay vô hình của thị trường|sản phẩm thuần túy trong nông nghiệp|quy luật lợi ích cận biên}",1);
+KD("1.1","Kinh tế chính trị tiểu tư sản (mở rộng)","tiêu biểu là {J.C.L. Simonde de Sismondi và P.J. Proudhon|T.R. Malthus và J.B. Say|W. Petty và A. Smith|F. Quesnay và A. Turgot}; phê phán CNTB nhưng đứng trên lập trường {người sản xuất nhỏ|giai cấp công nhân|đại tư bản công nghiệp|địa chủ phong kiến}");
+KD("1.1","Kinh tế chính trị tầm thường (mở rộng)","tiêu biểu là {T.R. Malthus và J.B. Say|D. Ricardo và A. Smith|Sismondi và Proudhon|C. Mác và Ph. Ăngghen}; chủ yếu {mô tả bề ngoài hiện tượng, biện hộ cho CNTB|đặt nền móng lý luận giá trị lao động|phê phán CNTB từ lập trường người sản xuất nhỏ|vạch rõ nguồn gốc giá trị thặng dư}");
+KD("1.1","Sự phát triển KTCT Mác - Lênin ở Việt Nam","Đảng Cộng sản Việt Nam vận dụng, phát triển qua {đường lối đổi mới từ năm 1986 và mô hình KTTT định hướng XHCN|cơ chế kế hoạch hóa tập trung bao cấp|Chính sách kinh tế mới năm 1921|cải cách ruộng đất năm 1953}",1);
+KL("1.1","Đóng góp của V.I. Lênin vào KTCT Mác - Lênin",["Lý luận về CNTB độc quyền và độc quyền nhà nước","Lý luận về KTCT thời kỳ quá độ lên CNXH","Chính sách kinh tế mới (NEP)"],["Học thuyết giá trị thặng dư","Lý thuyết bàn tay vô hình","Biểu kinh tế","Lý thuyết sản phẩm thuần túy"]);
+
+/* ---------- Chương 2 ---------- */
+KD("2.1","Sản xuất tự cấp tự túc","là kiểu tổ chức kinh tế mà sản phẩm làm ra {để thỏa mãn nhu cầu của chính người sản xuất|để trao đổi, mua bán trên thị trường|để xuất khẩu|để nộp tô thuế cho Nhà nước}");
+KD("2.5","Thương hiệu (danh tiếng)","có giá cả, có thể mua bán; giá trị của thương hiệu được hình thành {nhờ sự nỗ lực của chủ thể và sự thừa nhận của xã hội|chỉ do thời gian lao động trực tiếp tạo ra|do Nhà nước định giá|do quan hệ cung cầu về đất đai}");
+KD("2.5","Đặc điểm của dịch vụ","quá trình sản xuất và tiêu dùng {diễn ra đồng thời|tách biệt nhau về thời gian|diễn ra ở hai thị trường khác nhau|không cần người tiêu dùng}; dịch vụ {không thể cất trữ|có thể cất trữ lâu dài|không có giá trị sử dụng|chỉ do Nhà nước cung cấp}");
+KD("2.5","Điểm chung của quyền sử dụng đất, thương hiệu, chứng khoán","đều {có giá cả và có thể trao đổi, mua bán|có giá trị do hao phí lao động xã hội cần thiết quyết định|là hàng hóa vô hình được tiêu dùng ngay|không chịu tác động của cung cầu}");
+KD("2.5","Giá cả của các hàng hóa đặc biệt","chịu tác động mạnh của {quan hệ cung cầu và kỳ vọng thu nhập|thời gian lao động cá biệt|giá trị sức lao động|tỷ suất giá trị thặng dư}");
+KL("2.5","Đặc trưng của dịch vụ",["Là hàng hóa vô hình","Sản xuất và tiêu dùng diễn ra đồng thời","Không thể cất trữ"],["Có thể lưu kho chờ giá lên","Không có giá trị sử dụng","Không do lao động tạo ra","Không thể mua bán"]);
+
+KD("2.6","Phân loại thị trường theo đối tượng trao đổi, mua bán","gồm {thị trường hàng hóa và thị trường dịch vụ|thị trường trong nước và thị trường thế giới|thị trường tư liệu tiêu dùng và thị trường tư liệu sản xuất|thị trường tự do và thị trường có điều tiết}");
+KD("2.6","Phân loại thị trường theo phạm vi các quan hệ","gồm {thị trường trong nước và thị trường thế giới|thị trường hàng hóa và thị trường dịch vụ|thị trường tư liệu tiêu dùng và thị trường tư liệu sản xuất|thị trường cạnh tranh hoàn hảo và không hoàn hảo}");
+KD("2.6","Phân loại thị trường theo vai trò của các yếu tố được trao đổi","gồm {thị trường tư liệu tiêu dùng và thị trường tư liệu sản xuất|thị trường trong nước và thị trường thế giới|thị trường hàng hóa và thị trường dịch vụ|thị trường tự do và thị trường có điều tiết}");
+KD("2.6","Phân loại thị trường theo tính chất và cơ chế vận hành","gồm thị trường tự do, thị trường {có điều tiết|thế giới|dịch vụ|tư liệu sản xuất}, thị trường cạnh tranh hoàn hảo và {cạnh tranh không hoàn hảo (độc quyền)|thị trường trong nước|thị trường hàng hóa|thị trường tư liệu tiêu dùng}");
+KL("2.6","Các căn cứ phân loại thị trường",["Đối tượng trao đổi, mua bán","Phạm vi các quan hệ","Vai trò của các yếu tố được trao đổi, mua bán","Tính chất và cơ chế vận hành"],["Quy mô vốn của doanh nghiệp","Thành phần kinh tế của người bán","Hình thức sở hữu tư liệu sản xuất","Trình độ công nghệ"]);
+KD("2.6","Bàn tay vô hình","là cách A. Smith gọi {cơ chế thị trường tự điều tiết|sự can thiệp của Nhà nước|quyền lực của các tổ chức độc quyền|chính sách thuế}",1);
+
+KD("2.8","Trách nhiệm xã hội của người sản xuất","là cung cấp hàng hóa, dịch vụ {không làm tổn hại đến sức khỏe và lợi ích của con người, xã hội|với giá thấp nhất có thể|chỉ cho thị trường trong nước|theo chỉ tiêu Nhà nước giao}");
+KD("2.8","Vai trò của người tiêu dùng","sức mua của người tiêu dùng {định hướng sản xuất|quyết định giá trị hàng hóa|thay thế vai trò Nhà nước|tổ chức lưu thông tiền tệ}; người tiêu dùng có trách nhiệm {tiêu dùng vì sự phát triển bền vững của xã hội|tiêu dùng càng nhiều càng tốt|chỉ dùng hàng nội|tích trữ hàng hóa}");
+KD("2.8","Mặt trái của chủ thể trung gian","có thể xuất hiện {trung gian lừa đảo, môi giới bất hợp pháp, đầu cơ|độc quyền nhà nước|khủng hoảng thừa có chu kỳ|tích lũy tư bản}");
+KL("2.8","Ví dụ các chủ thể trung gian trong thị trường",["Trung gian thương mại","Môi giới chứng khoán","Môi giới nhà đất","Môi giới khoa học công nghệ"],["Doanh nghiệp sản xuất trực tiếp","Người tiêu dùng cuối cùng","Cơ quan quản lý nhà nước"]);
+KL("2.8","Vai trò kinh tế của Nhà nước khi tham gia thị trường",["Quản lý nhà nước về kinh tế","Tạo lập môi trường kinh doanh thuận lợi cho các chủ thể","Khắc phục khuyết tật của thị trường"],["Thay thế thị trường trong phân bổ nguồn lực","Trực tiếp quyết định giá mọi hàng hóa","Bảo hộ tuyệt đối doanh nghiệp nhà nước"]);
+
+/* ---------- Chương 3 ---------- */
+KD("3.4","Tính chất của giá trị thặng dư siêu ngạch","có tính {tạm thời đối với từng nhà tư bản, thường xuyên đối với toàn xã hội|vĩnh viễn đối với từng nhà tư bản|tạm thời đối với toàn xã hội|bất biến trong mọi ngành}; là {hình thức biến tướng của giá trị thặng dư tương đối|hình thức của giá trị thặng dư tuyệt đối|một loại địa tô|lợi nhuận độc quyền}");
+KD("3.4","Động lực trực tiếp cải tiến kỹ thuật","giá trị thặng dư siêu ngạch là {động lực trực tiếp, mạnh nhất thúc đẩy nhà tư bản cải tiến kỹ thuật|kết quả của việc kéo dài ngày lao động|phần nhà tư bản trả cho địa chủ|phần lợi nhuận nhường cho thương nghiệp}");
+KD("3.4","Giới hạn ngày lao động","ngày lao động phải {dài hơn thời gian lao động tất yếu|bằng thời gian lao động tất yếu|ngắn hơn thời gian lao động tất yếu|bằng thời gian lao động thặng dư} và không thể vượt quá giới hạn {thể chất, tinh thần của người lao động|của quy luật cung cầu|của tỷ suất lợi nhuận|của tư bản bất biến}");
+KD("3.4","Vận dụng lý luận GTTD cho doanh nghiệp VN (vận dụng)","doanh nghiệp nâng hiệu quả bằng {tăng năng suất lao động, đổi mới công nghệ, tiết kiệm chi phí|kéo dài ngày lao động không giới hạn|trả công thấp hơn giá trị sức lao động|né tránh bảo hiểm cho người lao động}");
+KD("3.5","Nguồn gốc duy nhất của tích lũy tư bản","là {giá trị thặng dư|tiền công|tư bản đi vay|tiết kiệm của nhà tư bản}",1);
+KD("3.5","Chênh lệch tư bản sử dụng và tư bản tiêu dùng","chênh lệch này {càng lớn thì quy mô tích lũy càng lớn|càng lớn thì quy mô tích lũy càng nhỏ|không ảnh hưởng tích lũy|chỉ ảnh hưởng tiền công}",1);
+KD("3.5","Vận dụng tích tụ, tập trung cho doanh nghiệp VN (vận dụng)","doanh nghiệp tăng quy mô vốn bằng {tái đầu tư lợi nhuận (tích tụ) và sáp nhập, liên kết (tập trung)|vay nợ không giới hạn|giảm tiền công dưới giá trị sức lao động|chỉ dựa vào vốn Nhà nước}");
+KD("3.6","Tư bản cho vay","là tư bản tiền tệ {tạm thời nhàn rỗi|đang hoạt động trong sản xuất|của Nhà nước|dùng để mua sức lao động} mà người chủ cho người khác sử dụng trong một thời gian để nhận {lợi tức|địa tô|lợi nhuận thương nghiệp|tiền công}");
+KD("3.6","Đặc điểm thứ nhất của tư bản cho vay","là {quyền sử dụng tách khỏi quyền sở hữu|quyền sử dụng gắn liền quyền sở hữu|trực tiếp tạo ra giá trị thặng dư|chỉ tồn tại trong nông nghiệp}",1);
+KD("3.6","Đặc điểm thứ hai của tư bản cho vay","là hàng hóa đặc biệt: người bán {không mất quyền sở hữu|mất quyền sở hữu|mất cả giá trị|không thu lại vốn}, người mua chỉ được quyền sử dụng; giá cả của nó là {lợi tức|giá trị|lợi nhuận bình quân|địa tô}",1);
+KD("3.6","Đặc điểm thứ ba của tư bản cho vay","là hình thái tư bản {phiến diện nhất, song cũng được sùng bái nhất|phát triển nhất, tạo ra nhiều giá trị nhất|cổ xưa nhất, nay không còn tồn tại|ổn định nhất}; vận động theo công thức {T - T'|T - H - T'|H - T - H|T - H ... SX ... H' - T'}",1);
+KD("3.6","Tỷ suất lợi tức","là tỷ lệ phần trăm giữa {tổng số lợi tức và số tư bản tiền tệ cho vay|lợi tức và lợi nhuận bình quân|lợi tức và giá cả ruộng đất|lợi nhuận và tư bản ứng trước}; thường {lớn hơn 0 và nhỏ hơn tỷ suất lợi nhuận bình quân|lớn hơn tỷ suất lợi nhuận bình quân|bằng tỷ suất giá trị thặng dư|bằng 100%}");
+KD("3.6","Nhân tố ảnh hưởng tỷ suất lợi tức","gồm {tỷ suất lợi nhuận bình quân và cung cầu về tư bản cho vay|cấu tạo hữu cơ và tốc độ chu chuyển|độ màu mỡ của đất đai|năng suất lao động cá biệt}",1);
+KL("3.6","Ba đặc điểm của tư bản cho vay",["Quyền sử dụng tách khỏi quyền sở hữu","Là hàng hóa đặc biệt","Là hình thái tư bản phiến diện nhất, được sùng bái nhất"],["Trực tiếp tạo ra giá trị thặng dư","Chỉ tồn tại trong nông nghiệp","Chuyển dần giá trị vào sản phẩm qua khấu hao"]);
+KD("3.6","Tư bản thương nghiệp","là một bộ phận của {tư bản công nghiệp|tư bản cho vay|tư bản nhà nước|tư bản nông nghiệp} được tách ra, chuyên đảm nhận {khâu lưu thông hàng hóa|khâu sản xuất|khâu cho vay|khâu thuê đất}");
+KD("3.6","Cách tư bản thương nghiệp thu lợi nhuận","nhà tư bản công nghiệp bán hàng cho nhà tư bản thương nghiệp {thấp hơn giá trị|cao hơn giá trị|đúng bằng chi phí sản xuất|cao hơn giá cả sản xuất}, nhà tư bản thương nghiệp bán ra {đúng giá trị|thấp hơn giá trị|bằng giá đã mua|bằng chi phí sản xuất}",1);
+KD("3.6","Quan hệ lợi nhuận và giá trị thặng dư","xét trên toàn xã hội, {tổng lợi nhuận bằng tổng giá trị thặng dư|tổng lợi nhuận luôn lớn hơn tổng giá trị thặng dư|tổng lợi nhuận luôn nhỏ hơn tổng giá trị thặng dư|lợi nhuận không liên quan giá trị thặng dư}; lợi nhuận che giấu {nguồn gốc bóc lột|chi phí sản xuất|giá cả thị trường|tư bản bất biến}",1);
+KD("3.6","So sánh p' và m'","p' luôn {nhỏ hơn m'|lớn hơn m'|bằng m'|gấp đôi m'} vì p' tính trên {toàn bộ tư bản ứng trước c + v|riêng tư bản khả biến v|riêng tư bản bất biến c|giá cả thị trường}",1);
+
+/* ---------- Chương 4 ---------- */
+KD("4.4","Chế độ ủy nhiệm (mở rộng)","là cơ chế bổ sung cho {chế độ tham dự|chế độ cổ phần hóa|chế độ thuộc địa|chế độ đấu thầu}, giúp tư bản tài chính chi phối thêm số vốn của {các cổ đông nhỏ|Nhà nước|các nước thuộc địa|các hợp tác xã}");
+KD("4.4","Tư bản tài chính ngày nay","hình thành {các tập đoàn tài chính đa quốc gia, hoạt động toàn cầu|các hợp tác xã tín dụng nông thôn|một ngân hàng nhà nước duy nhất|các cartel ngân hàng địa phương}");
+KD("4.4","Chủ thể chính của xuất khẩu tư bản ngày nay","là {các công ty xuyên quốc gia (TNCs)|các nước đang phát triển|các hợp tác xã|các doanh nghiệp vừa và nhỏ}");
+KD("4.4","Hình thức xuất khẩu tư bản ngày nay","đa dạng, kết hợp {xuất khẩu tư bản với xuất khẩu hàng hóa, chuyển giao công nghệ|xuất khẩu tư bản với chiếm thuộc địa trực tiếp|xuất khẩu hàng hóa với cấm vận|viện trợ không hoàn lại thuần túy}; có các hình thức như {BOT, BT|cartel, syndicate|trust, consortium|tô lao dịch, tô hiện vật}");
+KD("4.4","Phân chia thị trường thế giới ngày nay","diễn ra song song xu hướng {toàn cầu hóa và khu vực hóa|đóng cửa và tự cung tự cấp|thuộc địa hóa trực tiếp|quốc hữu hóa toàn bộ}");
+KD("4.4","Phân chia lãnh thổ ảnh hưởng ngày nay","biểu hiện qua {chủ nghĩa thực dân mới: chi phối bằng kinh tế, viện trợ, chiến tranh thương mại|chiếm thuộc địa trực tiếp bằng quân sự là chủ yếu|chấm dứt hoàn toàn tranh giành giữa các cường quốc|một liên minh tiền tệ toàn cầu duy nhất}");
+KD("4.4","Doanh nghiệp vừa và nhỏ trong CNTB ngày nay","{phát triển song song với các tập đoàn độc quyền|bị xóa bỏ hoàn toàn|chỉ còn ở nước đang phát triển|bị quốc hữu hóa}, nhờ {linh hoạt, nhạy bén, dễ đổi mới công nghệ|được độc quyền bảo hộ|có quy mô vốn lớn nhất|được miễn thuế vĩnh viễn}");
+KL("4.4","Biểu hiện mới của 5 đặc điểm độc quyền ngày nay (theo thứ tự đặc điểm)",["Concern, conglomerate cùng DN vừa và nhỏ","Tập đoàn tài chính đa quốc gia, chế độ tham dự đổi mới","Xuất khẩu tư bản chủ yếu giữa các nước phát triển, do TNCs","Toàn cầu hóa song song khu vực hóa","Chủ nghĩa thực dân mới"],["Chiếm thuộc địa trực tiếp bằng quân sự","Cartel là hình thức độc quyền chủ yếu","Xuất khẩu tư bản chủ yếu từ nước nghèo sang nước giàu"],1);
+
+/* ---------- Chương 5 ---------- */
+KD("5.1","Mục tiêu trong khái niệm KTTT định hướng XHCN","từng bước xác lập một xã hội {dân giàu, nước mạnh, dân chủ, công bằng, văn minh|dân giàu, nước mạnh, công bằng, dân chủ, văn minh|dân chủ, công bằng, văn minh, giàu mạnh|nước mạnh, dân giàu, công bằng, văn minh}");
+KD("5.1","Chủ thể điều tiết trong KTTT định hướng XHCN","có sự điều tiết của {Nhà nước do Đảng Cộng sản Việt Nam lãnh đạo|thị trường tự do|các tập đoàn kinh tế nhà nước|các tổ chức quốc tế}");
+KD("5.1","Tính chất của KTTT định hướng XHCN","vừa có {tính phổ biến của KTTT, vừa có tính đặc thù của VN|tính phổ biến, không có tính đặc thù|tính đặc thù, không theo quy luật thị trường|tính kế hoạch hóa tập trung}");
+KD("5.1","Đại hội 6 (1986)","khởi xướng đường lối đổi mới, {xóa bỏ cơ chế tập trung quan liêu bao cấp|chính thức dùng thuật ngữ KTTT định hướng XHCN|đưa VN gia nhập WTO|thông qua Hiến pháp 2013}",1);
+KD("5.1","KTTT định hướng XHCN không phải là","{KTTT tư bản chủ nghĩa, cũng chưa phải KTTT XHCN đầy đủ|nền kinh tế vận hành theo quy luật thị trường|nền kinh tế có Nhà nước điều tiết|nền kinh tế nhiều thành phần}",1);
+KL("5.1","Ba vế của khái niệm KTTT định hướng XHCN (thứ tự)",["Vận hành theo các quy luật của thị trường","Hướng tới dân giàu, nước mạnh, dân chủ, công bằng, văn minh","Có sự điều tiết của Nhà nước do Đảng Cộng sản Việt Nam lãnh đạo"],["Nhà nước quyết định phân bổ mọi nguồn lực","Kinh tế tư nhân giữ vai trò chủ đạo","Xóa bỏ quy luật cạnh tranh"],1);
+KL("5.1","Thứ tự mục tiêu 'dân giàu...'",["Dân giàu","Nước mạnh","Dân chủ","Công bằng","Văn minh"],["Giàu mạnh","Hạnh phúc","Bình đẳng"],1);
+
+KD("5.2","Nội dung lý do 1 (xu hướng khách quan)","KTTT là {giai đoạn phát triển tất yếu của nền sản xuất xã hội|sản phẩm riêng của CNTB|mô hình tạm thời trong khủng hoảng|lựa chọn chủ quan của Nhà nước}; khi có đủ điều kiện thì KTTT tự hình thành");
+KD("5.2","KTTT và CNTB","KTTT là {thành tựu chung của văn minh nhân loại, không phải sản phẩm riêng của CNTB|sản phẩm riêng của CNTB|đối lập hoàn toàn với CNXH|chỉ tồn tại trong CNXH}");
+KD("5.2","Nội dung lý do 3 (nguyện vọng nhân dân)","KTTT định hướng XHCN phù hợp với {nguyện vọng của nhân dân mong muốn dân giàu, nước mạnh, dân chủ, công bằng, văn minh|yêu cầu của các tổ chức tài chính quốc tế|lợi ích của các tập đoàn xuyên quốc gia|mô hình kế hoạch hóa tập trung}");
+KD("5.2","Mặt trái của KTTT","KTTT có {khuyết tật, cần Nhà nước điều tiết để hạn chế|khả năng tự khắc phục mọi khuyết tật|không có khuyết tật nào|khuyết tật chỉ ở các nước tư bản}");
+
+KD("5.5","Thể chế KTTT định hướng XHCN","là hệ thống {đường lối, chủ trương chiến lược, luật pháp, chính sách|quy tắc đạo đức, phong tục tập quán|bộ máy hành chính các cấp|chỉ tiêu kế hoạch pháp lệnh} quy định xác lập cơ chế vận hành, nhằm xác lập đồng bộ {các yếu tố thị trường, các loại thị trường hiện đại|các doanh nghiệp nhà nước|các chỉ tiêu kế hoạch|các tổ chức quốc tế}");
+KD("5.5","Biểu hiện 'thể chế chưa đồng bộ'","hệ thống pháp luật, cơ chế, chính sách {còn nhiều vướng mắc, mâu thuẫn, chưa theo kịp yêu cầu phát triển|đã hoàn thiện nhưng thực thi chậm|sai hoàn toàn, cần xóa bỏ|chỉ áp dụng cho khu vực nhà nước}");
+KD("5.5","Biểu hiện 'chưa đầy đủ các yếu tố thị trường và các loại thị trường'","các thị trường như {quyền sử dụng đất, khoa học công nghệ, lao động còn sơ khai|hàng tiêu dùng đã bão hòa|ngoại tệ bị cấm hoàn toàn|chứng khoán đã ngang các nước phát triển}");
+KD("5.5","Điểm nghẽn của điểm nghẽn (mở rộng, NQ 66)","là {thể chế|nguồn vốn|hạ tầng|nhân lực}",1);
+
+KD("5.10","NQ 68-NQ/TW về kinh tế tư nhân (mở rộng)","xác định kinh tế tư nhân là {một động lực quan trọng nhất|động lực chủ đạo|một động lực quan trọng|lực lượng nòng cốt} của nền kinh tế quốc gia; chuyển mạnh từ {tiền kiểm sang hậu kiểm|hậu kiểm sang tiền kiểm|cấp phép sang xin - cho|quản lý sang buông lỏng}",1);
+KD("5.10","Mục tiêu giai đoạn 2026 - 2030 (mở rộng, Đại hội 14)","tăng trưởng GDP bình quân {từ 10%/năm trở lên|6,5 - 7%/năm|khoảng 8%/năm|khoảng 5%/năm}; GDP bình quân đầu người năm 2030 khoảng {8.500 USD|4.700 USD|12.000 USD|20.000 USD}",1);
+KD("5.10","Mục tiêu năm 2045 (mở rộng)","Việt Nam trở thành {nước phát triển, thu nhập cao|nước đang phát triển có công nghiệp hiện đại, thu nhập trung bình cao|nước công nghiệp theo hướng hiện đại|nước thu nhập trung bình thấp}",1);
+KD("5.10","Mục tiêu năm 2030 (mở rộng)","Việt Nam là {nước đang phát triển có công nghiệp hiện đại, thu nhập trung bình cao|nước phát triển, thu nhập cao|nước thu nhập trung bình thấp|nước đã hoàn thành CNH}",1);
+KD("5.10","Bộ tứ nghị quyết trụ cột (mở rộng)","NQ 57 về {khoa học, công nghệ, đổi mới sáng tạo, chuyển đổi số|phát triển kinh tế tư nhân|hội nhập quốc tế|xây dựng và thi hành pháp luật}; NQ 59 về {hội nhập quốc tế|phát triển kinh tế tư nhân|khoa học, công nghệ, chuyển đổi số|xây dựng và thi hành pháp luật}; NQ 66 về {xây dựng và thi hành pháp luật|hội nhập quốc tế|phát triển kinh tế tư nhân|chuyển đổi số}; NQ 68 về {phát triển kinh tế tư nhân|hội nhập quốc tế|chuyển đổi số|xây dựng và thi hành pháp luật}",1);
+KL("5.10","Tư duy quản lý trong NQ 68 (mở rộng)",["Đảng lãnh đạo","Nhà nước kiến tạo","Doanh nghiệp là trung tâm"],["Nhà nước chỉ huy","Doanh nghiệp nhà nước là trung tâm","Thị trường tự do không điều tiết"],1);
+
+/* ---------- Chương 6 ---------- */
+KD("6.2","Vai trò đổi mới phương thức quản trị phát triển của CMCN","thể hiện ở {quản trị dựa trên Internet, dữ liệu, chính phủ điện tử, chính phủ số|tăng cường mệnh lệnh hành chính|thay Nhà nước bằng thị trường|xóa bỏ doanh nghiệp tư nhân}");
+KD("6.2","CMCN tác động đến tư liệu lao động","{máy móc, công nghệ mới thay lao động thủ công, tự động hóa, thông minh hóa|lao động thủ công thay thế máy móc|chỉ thay đổi đất đai|không thay đổi công cụ lao động}");
+KD("6.2","CMCN tác động đến nguồn nhân lực","đòi hỏi {lao động có trình độ, kỹ năng mới; gây thách thức thất nghiệp với lao động giản đơn|nhiều lao động giản đơn hơn|ít đào tạo hơn|giữ nguyên cơ cấu lao động}");
+KD("6.2","CMCN tác động đến đối tượng lao động","tạo ra {vật liệu mới, nguồn năng lượng mới, dữ liệu|thêm đất đai tự nhiên|chỉ tài nguyên sẵn có|nhiều lao động thủ công hơn}");
+KD("6.2","CMCN tác động đến sở hữu","làm xuất hiện {hình thức mới như kinh tế chia sẻ, đề cao sở hữu trí tuệ|duy nhất sở hữu nhà nước|chấm dứt sở hữu tư nhân|sở hữu tập thể bắt buộc}");
+KL("6.2","Ba yếu tố của LLSX mà CMCN làm thay đổi",["Tư liệu lao động","Nguồn nhân lực","Đối tượng lao động"],["Kiến trúc thượng tầng","Quan hệ phân phối","Chế độ sở hữu"]);
+
+KD("6.5","Cơ sở vật chất - kỹ thuật","là hệ thống {các yếu tố vật chất của lực lượng sản xuất xã hội|các quan hệ sở hữu|các thể chế kinh tế|các nguồn vốn tài chính} phù hợp với {trình độ kỹ thuật (công nghệ) tương ứng|quan hệ sản xuất tương ứng|kiến trúc thượng tầng|chế độ chính trị} mà lực lượng lao động xã hội sử dụng để sản xuất ra của cải vật chất");
+KD("6.5","Mỗi phương thức sản xuất","{có một cơ sở vật chất - kỹ thuật tương ứng|dùng chung một cơ sở vật chất - kỹ thuật|không cần cơ sở vật chất - kỹ thuật|chỉ CNXH mới cần cơ sở vật chất - kỹ thuật}",1);
+KL("6.5","Tác dụng (ý nghĩa) của CNH-HĐH ở VN",["Thay đổi về chất nền sản xuất, tăng năng suất lao động","Củng cố QHSX XHCN, tăng cường vai trò Nhà nước","Tạo tiền đề hình thành kinh tế tri thức","Tăng cường tiềm lực quốc phòng, an ninh","Tạo điều kiện vật chất xây dựng kinh tế độc lập tự chủ, hội nhập"],["Xóa bỏ sản xuất nông nghiệp","Thay thế vai trò lãnh đạo của Đảng","Chấm dứt mọi phụ thuộc vào thị trường thế giới"]);
+
+KD("6.7","Hoàn thiện thể chế thích ứng CMCN 4.0","gồm {khung pháp lý cho công nghệ mới, cơ chế thử nghiệm có kiểm soát (sandbox), bảo hộ sở hữu trí tuệ|hạn chế tiếp nhận công nghệ mới để bảo vệ việc làm|đóng cửa thị trường công nghệ|cấm kinh tế chia sẻ}");
+KD("6.7","Ứng phó tác động tiêu cực của CMCN 4.0","tập trung vào {đào tạo lại lao động, bảo đảm an ninh mạng, thu hẹp khoảng cách số|làm chậm chuyển đổi số|hạn chế đầu tư nước ngoài|giữ nguyên cơ cấu lao động}");
+KL("6.7","Giải pháp chung đẩy mạnh CNH-HĐH",["Phát triển nguồn nhân lực, nhất là nhân lực chất lượng cao","Phát triển khoa học, công nghệ","Phát triển kết cấu hạ tầng","Tích cực, chủ động hội nhập quốc tế"],["Hạn chế tiếp nhận công nghệ mới","Ưu tiên tuyệt đối công nghiệp nặng","Đóng cửa thị trường để bảo hộ"]);
+KD("6.7","Vị trí của KHCN, đổi mới sáng tạo, chuyển đổi số theo NQ 57 (mở rộng)","là {đột phá quan trọng hàng đầu|nhiệm vụ thứ yếu|giải pháp tình thế|lĩnh vực riêng của khu vực FDI}",1);
+
+KD("6.8","Hạn chế của CNH-HĐH ở VN (mở rộng)","nhiều ngành vẫn {gia công, lắp ráp, giá trị gia tăng thấp|làm chủ toàn bộ chuỗi giá trị|không còn phụ thuộc FDI|có năng suất cao nhất khu vực}; công nghiệp hỗ trợ {còn yếu|đã rất mạnh|không cần thiết|do Nhà nước độc quyền}");
+KD("6.8","Hướng đi của CNH-HĐH giai đoạn mới (mở rộng)","xác lập mô hình tăng trưởng dựa trên {năng suất, khoa học công nghệ, đổi mới sáng tạo|khai thác tài nguyên|lao động giá rẻ|vay nợ nước ngoài}");
+KD("6.8","Tăng kim ngạch xuất khẩu","{chưa chắc đồng nghĩa với tăng giá trị gia tăng nội địa|luôn đồng nghĩa với tăng giá trị gia tăng nội địa|chứng tỏ hết phụ thuộc FDI|chứng tỏ CNH đã hoàn thành}",1);
+KL("6.8","Ngành công nghệ ưu tiên giai đoạn mới (mở rộng)",["Bán dẫn","Trí tuệ nhân tạo","Năng lượng sạch"],["Khai thác than lộ thiên","Dệt may gia công thuần túy","Lắp ráp giá rẻ"]);
+
+/* ---------- Chương 7 ---------- */
+KD("7.1","Lý do 1 tất yếu của hội nhập","do {xu thế khách quan trong bối cảnh toàn cầu hóa kinh tế|áp lực bắt buộc của WTO|yêu cầu của các nước lớn|nhu cầu vay vốn ngắn hạn}");
+KD("7.1","Lý do 2 tất yếu của hội nhập","hội nhập là {phương thức phát triển phổ biến của các nước, nhất là các nước đang và kém phát triển|lựa chọn riêng của các nước phát triển|giải pháp tình thế|con đường từ bỏ chủ quyền kinh tế}");
+KD("7.3","Tác động tích cực đến người tiêu dùng","người dân được thụ hưởng {hàng hóa, dịch vụ đa dạng về chủng loại, mẫu mã, chất lượng với giá cạnh tranh|hàng hóa giá do Nhà nước ấn định|chỉ hàng sản xuất trong nước|hàng hóa miễn mọi loại thuế}");
+KD("7.3","Tác động tích cực đến nhà hoạch định chính sách","giúp {nắm bắt tốt hơn tình hình, xu thế phát triển của thế giới để xây dựng, điều chỉnh chiến lược|không cần điều chỉnh chính sách|chuyển quyền hoạch định cho tổ chức quốc tế|giảm vai trò Nhà nước}");
+KD("7.3","Tác động tích cực về nguồn nhân lực, KHCN","giúp {nâng cao trình độ nguồn nhân lực và tiềm lực khoa học công nghệ quốc gia|giảm nhu cầu đào tạo trong nước|thay thế lao động trong nước bằng lao động nước ngoài|chấm dứt chảy máu chất xám}");
+KD("7.3","Tác động tích cực ngoài kinh tế","thúc đẩy hội nhập {văn hóa, chính trị, củng cố an ninh - quốc phòng|chỉ trong thương mại|làm suy yếu quốc phòng|xóa nhòa bản sắc dân tộc}; giúp VN {tìm vị trí thích hợp trong trật tự quốc tế, nâng cao uy tín, vị thế|rút khỏi các tổ chức khu vực|giảm quan hệ đối ngoại|phụ thuộc vào nước lớn}");
+KD("7.3","Tác động tích cực đến doanh nghiệp","tạo điều kiện {tăng năng lực cạnh tranh, đổi mới quản trị, tham gia chuỗi giá trị toàn cầu|được bảo hộ tuyệt đối|tránh hoàn toàn cạnh tranh|chỉ bán hàng trong nước}");
+KD("7.3","Chuyển dịch cơ cấu kinh tế (mặt tích cực)","hội nhập thúc đẩy chuyển dịch cơ cấu kinh tế trong nước theo hướng {hợp lý, hiện đại, hiệu quả|tăng tỷ trọng ngành dùng nhiều tài nguyên|khép kín, tự cấp tự túc|tập trung lao động giá rẻ}");
+KD("7.4","Tác động tiêu cực: sự phụ thuộc","hội nhập làm {gia tăng sự phụ thuộc vào thị trường bên ngoài, dễ tổn thương trước biến động|giảm hoàn toàn phụ thuộc bên ngoài|chấm dứt khủng hoảng|tăng tính tự cấp tự túc}");
+KD("7.4","Tác động tiêu cực: phân phối lợi ích","{phân phối không công bằng lợi ích và rủi ro giữa các nước, các nhóm|phân phối đều lợi ích cho mọi quốc gia|chỉ nước đang phát triển hưởng lợi|chỉ nước phát triển chịu rủi ro}; nguy cơ gia tăng {khoảng cách giàu nghèo, bất bình đẳng|bảo hộ mậu dịch|độc quyền nhà nước|lạm phát phi mã}");
+KD("7.4","Tác động tiêu cực: chủ quyền, an ninh","đặt ra thách thức đối với {quyền lực nhà nước, chủ quyền quốc gia|quyền tự do kinh doanh|quyền sở hữu tư nhân|chế độ tỷ giá cố định}");
+KD("7.4","Tác động tiêu cực: văn hóa","nguy cơ {bản sắc dân tộc, văn hóa truyền thống bị xói mòn trước 'xâm lăng văn hóa'|văn hóa truyền thống được bảo tồn tuyệt đối|chấm dứt giao lưu văn hóa|đồng nhất văn hóa toàn cầu}");
+KD("7.4","Tác động tiêu cực: an ninh phi truyền thống","gia tăng nguy cơ {khủng bố quốc tế, buôn lậu, tội phạm xuyên quốc gia, dịch bệnh, nhập cư bất hợp pháp|thất nghiệp do tự động hóa|lạm phát do in tiền|độc quyền nhà nước}");
+KD("7.4","Thuế đối ứng của Mỹ năm 2025 (mở rộng)","Mỹ áp thuế {20%|46%|10%|40%} với hàng Việt Nam và {40%|20%|60%|25%} với hàng bị coi là trung chuyển; minh họa tác động tiêu cực về {sự phụ thuộc vào thị trường bên ngoài|bản sắc văn hóa|tội phạm xuyên quốc gia|phân hóa giàu nghèo}",1);
+KD("7.5","Phương hướng thứ 1","{nhận thức sâu sắc về thời cơ và thách thức do hội nhập mang lại|xây dựng chiến lược và lộ trình hội nhập phù hợp|tích cực, chủ động tham gia liên kết kinh tế quốc tế, thực hiện đầy đủ cam kết|hoàn thiện thể chế kinh tế và luật pháp}",1);
+KD("7.5","Phương hướng thứ 2","{xây dựng chiến lược và lộ trình hội nhập phù hợp|nhận thức sâu sắc về thời cơ và thách thức do hội nhập mang lại|nâng cao năng lực cạnh tranh quốc tế của nền kinh tế|xây dựng nền kinh tế độc lập, tự chủ}",1);
+KD("7.5","Phương hướng thứ 3","{tích cực, chủ động tham gia liên kết kinh tế quốc tế, thực hiện đầy đủ cam kết|hoàn thiện thể chế kinh tế và luật pháp|xây dựng chiến lược và lộ trình hội nhập phù hợp|nâng cao năng lực cạnh tranh quốc tế của nền kinh tế}",1);
+KD("7.5","Phương hướng thứ 4","{hoàn thiện thể chế kinh tế và luật pháp|nâng cao năng lực cạnh tranh quốc tế của nền kinh tế|tích cực, chủ động tham gia liên kết kinh tế quốc tế, thực hiện đầy đủ cam kết|xây dựng nền kinh tế độc lập, tự chủ}",1);
+KD("7.5","Phương hướng thứ 5","{nâng cao năng lực cạnh tranh quốc tế của nền kinh tế|xây dựng nền kinh tế độc lập, tự chủ|hoàn thiện thể chế kinh tế và luật pháp|nhận thức sâu sắc về thời cơ và thách thức do hội nhập mang lại}",1);
+KD("7.5","Phương hướng thứ 6","{xây dựng nền kinh tế độc lập, tự chủ|nâng cao năng lực cạnh tranh quốc tế của nền kinh tế|xây dựng chiến lược và lộ trình hội nhập phù hợp|hoàn thiện thể chế kinh tế và luật pháp}",1);
+KD("7.5","Yêu cầu của chiến lược, lộ trình hội nhập","phải {phù hợp điều kiện, trình độ đất nước, có lộ trình, bước đi hợp lý|mở cửa càng nhanh càng tốt, không cần lộ trình|sao chép mô hình nước khác|cam kết với mọi đối tác bằng mọi giá}");
+KD("7.7","Kim ngạch xuất nhập khẩu hàng hóa 2025 (mở rộng)","khoảng {930 tỷ USD|786 tỷ USD|500 tỷ USD|1.200 tỷ USD}, trong đó xuất khẩu khoảng {475 tỷ USD|405 tỷ USD|355 tỷ USD|600 tỷ USD}",1);
+KD("7.7","Số FTA Việt Nam đã ký (mở rộng)","Việt Nam đã ký {17|19|15|12} FTA với khoảng {65|50|40|100} quốc gia, vùng lãnh thổ",1);
+KL("7.7","FTA thế hệ mới Việt Nam tham gia (mở rộng)",["CPTPP","EVFTA","UKVFTA","RCEP"],["NAFTA","USMCA","Mercosur","TTIP"]);
+KD("7.7","CBAM (mở rộng)","là {cơ chế điều chỉnh carbon biên giới của EU|hiệp định thương mại tự do VN - EU|quy tắc xuất xứ của CPTPP|thuế đối ứng của Mỹ}, tạo áp lực {chuyển đổi xanh|giảm tiền lương|tăng gia công|đóng cửa thị trường}",1);
+KD("7.7","Điểm nghẽn xuất khẩu của VN (mở rộng)","xuất khẩu phụ thuộc lớn vào {khu vực FDI|doanh nghiệp nhà nước|hộ kinh doanh cá thể|hợp tác xã}; giá trị gia tăng nội địa {còn thấp|đã rất cao|không đáng kể|tuyệt đối}",1);
+KD("7.7","Doanh nghiệp phụ thuộc nguyên liệu nhập khẩu nên","{nâng tỷ lệ nội địa hóa, đa dạng nhà cung cấp, đáp ứng quy tắc xuất xứ để tận dụng FTA|tăng nhập khẩu từ một nguồn duy nhất|ngừng xuất khẩu|chờ Nhà nước bao cấp}");
+
+</script>
+<script>
 /* Bài giảng tính toán + bộ sinh bài tập có lời giải từng bước (ổn định theo seed) */
 window.CALC_LESSONS = [
 {id:"L1", ch:2, title:"Năng suất vs cường độ lao động", tea:"Đây là câu 'ăn điểm dễ' nếu bạn nhớ đúng 1 câu: năng suất tăng thì làm nhanh hơn mà KHÔNG mệt hơn → mỗi sản phẩm rẻ đi. Cường độ tăng thì làm nhiều hơn vì CỐ SỨC hơn → mỗi sản phẩm vẫn giá trị như cũ.",
@@ -2680,7 +2873,24 @@ window.CALC_LESSONS = [
  formula:"z' = z / tư bản cho vay × 100%<br>Giá cả ruộng đất = Địa tô / Tỷ suất lợi tức nhận gửi",
  life:"Đất cho thuê 60 triệu/năm, lãi gửi 6%/năm → giá đất = 60/0,06 = 1 tỷ.",
  mistakes:["Nhân địa tô với lãi suất thay vì chia.","Dùng lãi suất % mà không đổi ra số thập phân."], tpl:["T11"]}
+,{id:"L10", ch:3, title:"Tiền công danh nghĩa và tiền công thực tế", tea:"Lương ghi trên phiếu là tiền công danh nghĩa. Lương 'mua được bao nhiêu đồ' là tiền công thực tế. Lương tăng 10% mà giá cả tăng 15% thì thực ra bạn nghèo đi.",
+ formula:"Chỉ số tiền công thực tế = (1 + % tăng tiền công danh nghĩa) / (1 + % tăng giá cả) − 1<br>Tiền công thực tế (theo giá kỳ gốc) = Tiền công danh nghĩa / (1 + % tăng giá)",
+ life:"Lương 10 triệu lên 11 triệu (+10%), giá cả tăng 10% → mua được đúng như cũ: tiền công thực tế không đổi.",
+ mistakes:["Lấy % tăng lương trừ % tăng giá (chỉ gần đúng khi % nhỏ, đề cho số lớn sẽ lệch).","Nhân thay vì chia cho (1 + % tăng giá)."], tpl:["T13"]},
+{id:"L11", ch:3, title:"Giá trị thặng dư siêu ngạch", tea:"Ai cải tiến kỹ thuật trước thì làm 1 sản phẩm tốn ít hơn mức xã hội, nhưng vẫn bán theo giá trị xã hội. Phần chênh lệch là siêu ngạch, chỉ có lúc người khác chưa bắt kịp.",
+ formula:"GTTD siêu ngạch / 1 SP = Giá trị xã hội 1 SP − Giá trị cá biệt 1 SP<br>Tổng GTTD siêu ngạch = (Giá trị xã hội − Giá trị cá biệt) × số SP",
+ life:"Ai cũng làm 1 chiếc áo mất giá trị 50 nghìn. Xưởng bạn có máy mới chỉ tốn 40 nghìn nhưng vẫn bán 50: mỗi áo dư 10 nghìn siêu ngạch.",
+ mistakes:["Lấy giá trị cá biệt × số SP rồi gọi là siêu ngạch.","Nghĩ siêu ngạch là vĩnh viễn: thật ra tạm thời với từng nhà tư bản."], tpl:["T14"]},
+{id:"L12", ch:3, title:"Lợi nhuận thương nghiệp", tea:"Tư bản thương nghiệp cũng đòi lãi bình quân. Nhà tư bản công nghiệp 'nhường' một phần m bằng cách bán buôn thấp hơn giá trị, thương nghiệp bán lẻ đúng giá trị.",
+ formula:"p̄' = m / (tư bản công nghiệp + tư bản thương nghiệp)<br>Lợi nhuận công nghiệp = p̄' × K công nghiệp · Lợi nhuận thương nghiệp = p̄' × K thương nghiệp<br>Giá bán buôn công nghiệp = K công nghiệp + lợi nhuận công nghiệp · Giá bán lẻ = c + v + m",
+ life:"Xưởng làm hàng trị giá 1.080, giao đại lý giá 1.062; đại lý bán 1.080, ăn chênh 18 đúng bằng lãi bình quân trên vốn 100 họ bỏ ra.",
+ mistakes:["Tính p̄' chỉ trên tư bản công nghiệp (quên cộng tư bản thương nghiệp vào mẫu số).","Cho rằng thương nghiệp bán cao hơn giá trị mới có lãi."], tpl:["T15"]},
+{id:"L13", ch:3, title:"Địa tô chênh lệch", tea:"Giá nông sản do ruộng XẤU nhất quyết định (vì xã hội vẫn cần sản lượng của nó). Ruộng tốt bán cùng giá mà tốn ít hơn, phần dư đó là địa tô chênh lệch nộp cho địa chủ.",
+ formula:"Giá cả sản xuất chung 1 đơn vị = (k + p̄) / sản lượng ruộng xấu<br>Địa tô chênh lệch ruộng i = sản lượng i × giá chung − (k + p̄)",
+ life:"3 thửa cùng bỏ vốn 100, lãi bình quân 20%: thửa tốt 6 tạ, trung bình 5 tạ, xấu 4 tạ. Giá chung = 120/4 = 30/tạ → thửa tốt thu 180, dư 60 địa tô; thửa trung bình dư 30; thửa xấu 0.",
+ mistakes:["Lấy giá theo ruộng tốt (giá thấp nhất) → ra địa tô âm hoặc bằng 0.","Quên cộng lợi nhuận bình quân vào chi phí trước khi trừ."], tpl:["T16"]}
 ];
+
 
 (function(){
   function rng(seed){ let s = seed>>>0 || 1; return function(){ s ^= s<<13; s>>>=0; s ^= s>>17; s ^= s<<5; s>>>=0; return (s%100000)/100000; }; }
@@ -2800,6 +3010,41 @@ window.CALC_LESSONS = [
     return {q:`Ba ngành có tư bản 100 mỗi ngành (${desc}), m' = ${mp}%. Giá cả sản xuất của sản phẩm ngành A (giả định tư bản chuyển hết giá trị trong kỳ) là:`,o:opts(gcsx,[target.c+target.v+target.m,target.c+target.v,gcsx+10],x=>fmt(x)),steps:[
       `p̄' = Σm/Σ(c+v) = ${fmt(sm)}/${fmt(sk)} = ${fmt(pb)}%.`,`Lợi nhuận bình quân ngành A = ${fmt(pb)}% × 100 = ${fmt(pb)}.`,`Giá cả sản xuất A = k + p̄ = 100 + ${fmt(pb)} = ${fmt(gcsx)}.`,`So sánh: giá trị A = 100 + ${fmt(target.m)} = ${fmt(100+target.m)} → ngành cấu tạo hữu cơ cao bán theo giá cả sản xuất ${gcsx>100+target.m?"cao hơn":"thấp hơn hoặc bằng"} giá trị.`],e:"Giá cả sản xuất = chi phí sản xuất + lợi nhuận bình quân."};
   }};
+  T.T13 = {ch:3,s:"3.2",lesson:"L10",title:"Tiền công danh nghĩa và thực tế",gen(r){
+    const a=pick(r,[10,20,25,30,50]); const b=pick(r,[5,10,20,25,40,50].filter(x=>x!==a)); const idx=((1+a/100)/(1+b/100)-1)*100;
+    const mode=pick(r,["idx","val"]);
+    if(mode==="val"){ const W=pick(r,[6,8,9,10,12,15]); const Wn=W*(1+a/100); const real=Wn/(1+b/100);
+      return {q:`Tiền công danh nghĩa tăng từ ${fmt(W)} lên ${fmt(Wn)} triệu đồng/tháng, cùng kỳ giá cả tư liệu tiêu dùng tăng ${b}%. Tiền công thực tế (tính theo giá kỳ gốc) là:`,o:opts(real,[Wn,Wn*(1-b/100),W*(1+(a-b)/100)],x=>fmt(x)+" triệu"),steps:[
+        `Tiền công thực tế = tiền công danh nghĩa / (1 + % tăng giá).`,`= ${fmt(Wn)} / ${fmt(1+b/100)} = ${fmt(real)} triệu đồng.`,`So với ${fmt(W)} triệu kỳ gốc: tiền công thực tế ${real>W+1e-9?"tăng":real<W-1e-9?"giảm":"không đổi"}.`],e:"Tiền công thực tế là lượng hàng hóa, dịch vụ mua được bằng tiền công danh nghĩa."}; }
+    return {q:`Tiền công danh nghĩa tăng ${a}%, giá cả tư liệu tiêu dùng tăng ${b}%. Tiền công thực tế thay đổi bao nhiêu %?`,o:opts(idx,[a-b,a+b,-b],x=>(x>0?"tăng ":x<0?"giảm ":"")+fmt(Math.abs(x))+"%"),steps:[
+      `Chỉ số = (1 + ${a}%) / (1 + ${b}%) = ${fmt(1+a/100)} / ${fmt(1+b/100)} = ${fmt((1+a/100)/(1+b/100))}.`,`Tiền công thực tế ${idx>=0?"tăng":"giảm"} ${fmt(Math.abs(idx))}%.`,`Không lấy ${a}% − ${b}% = ${a-b}%: cách trừ thẳng chỉ gần đúng khi các % rất nhỏ.`],e:"Tiền công thực tế tỷ lệ thuận với tiền công danh nghĩa, tỷ lệ nghịch với giá cả hàng tiêu dùng."};
+  }};
+  T.T14 = {ch:3,s:"3.4",lesson:"L11",title:"Giá trị thặng dư siêu ngạch",gen(r){
+    const [G,k]=pick(r,[[20,1.25],[40,1.25],[50,1.25],[60,1.25],[30,1.5],[60,1.5],[45,1.5],[20,2],[40,2],[50,2]]); const Gi=G/k; const Q=pick(r,[1000,2000,5000,800]);
+    const mode=pick(r,["unit","total"]);
+    if(mode==="unit") return {q:`Giá trị xã hội của 1 sản phẩm là ${G} nghìn đồng. Một nhà tư bản cải tiến kỹ thuật, giá trị cá biệt 1 sản phẩm chỉ còn ${fmt(Gi)} nghìn đồng. Giá trị thặng dư siêu ngạch trên 1 sản phẩm là:`,o:opts(G-Gi,[Gi,G,G+Gi],x=>fmt(x)+" nghìn"),steps:[
+      `Hàng hóa bán theo giá trị XÃ HỘI (${G}), không theo giá trị cá biệt.`,`Siêu ngạch / 1 SP = ${G} − ${fmt(Gi)} = ${fmt(G-Gi)} nghìn đồng.`],e:"GTTD siêu ngạch là phần chênh lệch giữa giá trị xã hội và giá trị cá biệt."};
+    return {q:`Giá trị xã hội 1 sản phẩm là ${G} nghìn đồng. Xí nghiệp A nhờ máy mới có năng suất cao hơn mức trung bình ${fmt((k-1)*100)}% nên giá trị cá biệt 1 sản phẩm giảm tương ứng. Trong tháng A làm ${fmt(Q)} sản phẩm. Tổng GTTD siêu ngạch của A là:`,o:opts((G-Gi)*Q,[Gi*Q,G*Q,G*(k-1)*Q],x=>fmt(x)+" nghìn"),steps:[
+      `Năng suất gấp ${fmt(k)} lần → giá trị cá biệt = ${G} / ${fmt(k)} = ${fmt(Gi)} nghìn.`,`Chênh lệch / SP = ${G} − ${fmt(Gi)} = ${fmt(G-Gi)} nghìn.`,`Tổng siêu ngạch = ${fmt(G-Gi)} × ${fmt(Q)} = ${fmt((G-Gi)*Q)} nghìn đồng.`],e:"Năng suất tăng k lần thì giá trị cá biệt chia k, không phải trừ k%."};
+  }};
+  T.T15 = {ch:3,s:"3.6",lesson:"L12",title:"Lợi nhuận thương nghiệp",gen(r){
+    const [Kc,tot]=pick(r,[[800,1000],[900,1000],[1600,2000],[1800,2000]]); const Kt=tot-Kc; const mp=pick(r,[100,150]); const c=Kc*4/5, v=Kc/5, m=v*mp/100; const pb=m/tot*100;
+    const Pt=pb/100*Kt, Pc=pb/100*Kc, buy=Kc+Pc, sell=Kc+m;
+    const ask=pick(r,["pb","Pt","buy"]); const head=`Tư bản công nghiệp ${fmt(Kc)} (${fmt(c)}c + ${fmt(v)}v), m' = ${mp}%; tư bản thương nghiệp ứng ra ${fmt(Kt)}. Giả định tư bản chuyển hết giá trị vào sản phẩm.`;
+    const st=[`m = ${mp}% × ${fmt(v)} = ${fmt(m)}.`,`p̄' = m / (K công nghiệp + K thương nghiệp) = ${fmt(m)} / ${fmt(tot)} = ${fmt(pb)}%.`];
+    if(ask==="pb") return {q:head+" Tỷ suất lợi nhuận bình quân là:",o:opts(pb,[m/Kc*100,mp,m/Kt],pct),steps:st,e:"Tư bản thương nghiệp cũng tham gia bình quân hóa lợi nhuận, nên mẫu số gồm cả tư bản thương nghiệp."};
+    if(ask==="Pt") return {q:head+" Lợi nhuận thương nghiệp là:",o:opts(Pt,[m-Pc+Kt/10,m/Kc*100*Kt/100,m],x=>fmt(x)),steps:st.concat([`Lợi nhuận thương nghiệp = ${fmt(pb)}% × ${fmt(Kt)} = ${fmt(Pt)}.`,`Kiểm tra: lợi nhuận công nghiệp ${fmt(Pc)} + thương nghiệp ${fmt(Pt)} = ${fmt(m)} = m.`]),e:"Lợi nhuận thương nghiệp là phần GTTD tư bản công nghiệp nhường cho tư bản thương nghiệp."};
+    return {q:head+" Giá nhà tư bản công nghiệp bán cho nhà tư bản thương nghiệp là:",o:opts(buy,[sell,Kc,Kc+m/2+5],x=>fmt(x)),steps:st.concat([`Lợi nhuận công nghiệp = ${fmt(pb)}% × ${fmt(Kc)} = ${fmt(Pc)}.`,`Giá bán buôn = ${fmt(Kc)} + ${fmt(Pc)} = ${fmt(buy)} (thấp hơn giá trị ${fmt(sell)}).`,`Thương nghiệp bán lẻ đúng giá trị ${fmt(sell)}, thu ${fmt(sell-buy)} = lợi nhuận thương nghiệp.`]),e:"Công nghiệp bán thấp hơn giá trị, thương nghiệp bán đúng giá trị."};
+  }};
+  T.T16 = {ch:3,s:"3.6",lesson:"L13",title:"Địa tô chênh lệch",gen(r){
+    const K=pick(r,[100,200]); const pb=pick(r,[20,25,30]); const [q1,q2,q3]=pick(r,[[6,5,4],[8,6,5],[5,4,3],[10,8,6]]); const kp=K*(1+pb/100); const P=kp/q3;
+    const R1=q1*P-kp, R2=q2*P-kp; const ask=pick(r,["P","R1","R2"]);
+    const head=`Ba thửa ruộng tốt, trung bình, xấu, mỗi thửa đầu tư ${K} đơn vị tư bản, lợi nhuận bình quân ${pb}%; sản lượng lần lượt ${q1}, ${q2}, ${q3} tạ.`;
+    const st=[`Chi phí + lợi nhuận bình quân mỗi thửa = ${K} + ${pb}% × ${K} = ${fmt(kp)}.`,`Giá cả sản xuất chung do ruộng XẤU quyết định: ${fmt(kp)} / ${q3} = ${fmt(P)} / tạ.`];
+    if(ask==="P") return {q:head+" Giá cả sản xuất chung của 1 tạ nông sản là:",o:opts(P,[kp/q1,kp/q2,K/q3],x=>fmt(x)),steps:st,e:"Trong nông nghiệp, giá cả sản xuất chung hình thành theo điều kiện sản xuất xấu nhất."};
+    if(ask==="R1") return {q:head+" Địa tô chênh lệch trên thửa ruộng tốt là:",o:opts(R1,[q1*(kp/q1)-kp+0+K*pb/100,(q1-q3)*kp/q1,R2],x=>fmt(x)),steps:st.concat([`Thửa tốt bán ${q1} × ${fmt(P)} = ${fmt(q1*P)}.`,`Địa tô chênh lệch = ${fmt(q1*P)} − ${fmt(kp)} = ${fmt(R1)}.`]),e:"Địa tô chênh lệch = giá cả sản xuất chung − giá cả sản xuất cá biệt (tính trên cả sản lượng)."};
+    return {q:head+" Địa tô chênh lệch trên thửa ruộng trung bình là:",o:opts(R2,[R1,(q2-q3)*kp/q2,q2*P],x=>fmt(x)),steps:st.concat([`Thửa trung bình bán ${q2} × ${fmt(P)} = ${fmt(q2*P)}.`,`Địa tô chênh lệch = ${fmt(q2*P)} − ${fmt(kp)} = ${fmt(R2)}.`,`Thửa xấu: ${q3} × ${fmt(P)} − ${fmt(kp)} = 0 (chỉ nộp địa tô tuyệt đối nếu có).`]),e:"Ruộng xấu nhất không có địa tô chênh lệch."};
+  }};
   window.CALC_TEMPLATES = T;
   window.genCalc = function(tid, k){ const r = rng(7919*(Object.keys(T).indexOf(tid)+1) + 104729*k + 17); return T[tid].gen(r); };
   window.CALC_PER_TEMPLATE = 13;
@@ -2814,7 +3059,7 @@ const EXAM = new Date("2027-01-08T07:00:00+07:00");
 const LS = "ktct.v1", LSC = "ktct.cfg", LSCHAT = "ktct.chat";
 const CHC = {1:"blue",2:"mint",3:"yel",4:"pink",5:"pink",6:"blue",7:"mint"};
 const PAL = ["var(--blue)","var(--mint)","var(--yel)","var(--pink)","#E9E1F7","#FFE7D1"];
-const TAGS = ["hiểu","bẫy","vận dụng","chính sách","VN","so sánh","nhớ","tính toán","soi chữ","ai với ai","đề 600"];
+const TAGS = ["hiểu","bẫy","vận dụng","chính sách","VN","so sánh","nhớ","tính toán","soi chữ","ai với ai","điền từ","đề 600"];
 const LV = {1:"Cơ bản",2:"Trung bình",3:"Khó",4:"Nâng cao"};
 const $ = (s, r=document) => r.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
@@ -2938,6 +3183,86 @@ const jac = (a,b) => { const A=wset(a), B=wset(b); let n=0; A.forEach(w=>{ if(B.
     });
   }
 })();
+
+/* ========== ĐIỀN TỪ: gõ đáp án, chấm mềm ========== */
+const ABBR = [["xhcn","xa hoi chu nghia"],["cnxh","chu nghia xa hoi"],["cntb","chu nghia tu ban"],["tbcn","tu ban chu nghia"],["kttt","kinh te thi truong"],["llsx","luc luong san xuat"],["qhsx","quan he san xuat"],["cnh","cong nghiep hoa"],["hdh","hien dai hoa"],["khcn","khoa hoc cong nghe"],["kh","khoa hoc"],["dn","doanh nghiep"],["vn","viet nam"],["gttd","gia tri thang du"],["ktct","kinh te chinh tri"],["sld","suc lao dong"],["nn","nha nuoc"],["cmcn","cach mang cong nghiep"],["tg","the gioi"],["csvn","cong san viet nam"],["dcs","dang cong san"],["dcsvn","dang cong san viet nam"],["tnc","cong ty xuyen quoc gia"],["tncs","cong ty xuyen quoc gia"],["hnktqt","hoi nhap kinh te quoc te"]];
+const ROMAN = {i:1,v:5,x:10,l:50};
+const fromRoman = w => { let n=0, prev=0; for (let i=w.length-1;i>=0;i--){ const v=ROMAN[w[i]]; if(v<prev) n-=v; else { n+=v; prev=v; } } return n; };
+const deacc = s => s.normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D");
+function normA(s){
+  let t = deacc(String(s).toLowerCase()).replace(/[^a-z0-9%]+/g," ").trim();
+  t = t.split(" ").map(w => /^(x{1,3}(ix|iv|v?i{0,3})|ix|iv|v?i{2,3})$/.test(w) && w !== "vi" ? String(fromRoman(w)) : w).join(" ");
+  ABBR.forEach(([a,b]) => { t = t.replace(new RegExp("(^| )"+a+"(?= |$)","g"), "$1"+b); });
+  return t.replace(/\s+/g," ").trim();
+}
+const normD = s => String(s).toLowerCase().normalize("NFC").replace(/[.,;:()'"!?…\-]+/g," ").replace(/\s+/g," ").trim();
+const STOPW = new Set("va cua la cac nhung mot cho voi trong the do de theo nhat duoc khi tu den o ra vao".split(" "));
+function lev(a,b){ if (a===b) return 0; a=a.slice(0,160); b=b.slice(0,160); let p=Array.from({length:b.length+1},(_,j)=>j); for(let i=1;i<=a.length;i++){ const c=[i]; for(let j=1;j<=b.length;j++) c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1)); p=c; } return p[b.length]; }
+const isFormula = a => a.length <= 14 && /[\/×*+=']|[A-Za-z]\.[A-Za-z]/.test(a);
+const fnorm = x => String(x).replace(/\s+/g,"").replace(/[x*]/g,"×").replace(/[’`]/g,"'");
+function simScore(typed, ans){
+  if (isFormula(ans)) return fnorm(typed) === fnorm(ans) ? 1 : 0;
+  const A = normA(ans), T = normA(typed); if (!T) return 0; if (A === T) return 1;
+  const nums = x => (x.match(/\d+/g)||[]).join(",");
+  if (nums(A) !== nums(T)) return Math.min(.5, 1 - lev(A,T)/Math.max(A.length,T.length));
+  const aw = A.split(" "), tw = T.split(" ");
+  if ((" "+T+" ").includes(" "+A+" ") && tw.length <= aw.length*1.6 + 1) return .97;
+  const r = 1 - lev(A,T)/Math.max(A.length,T.length);
+  const ka = aw.filter(w=>!STOPW.has(w)); const ts = new Set(tw);
+  const rec = ka.length ? ka.filter(w=>ts.has(w)).length/ka.length : 0;
+  const pen = tw.length > aw.length*1.8 + 2 ? .8 : 1;
+  return Math.max(r, rec*.93*pen);
+}
+const PASS = a => normA(a).split(" ").length <= 2 ? .84 : .74;
+function grade1(typed, ans, alts){
+  const sc = simScore(typed, ans); let trap = null, ts = 0;
+  (alts||[]).forEach(x => { const v = simScore(typed, x); if (v > ts) { ts = v; trap = x; } });
+  const ok = sc >= PASS(ans) && sc >= ts;
+  return { typed, ok, exact: normD(typed) === normD(ans), sc, trap: !ok && ts >= PASS(trap||"") ? trap : null, right: ans };
+}
+function gapGrade(q, vals){
+  let res;
+  if (q.gk === "la" && !q.ord) {
+    const left = q.ans.map((a,i)=>i); res = vals.map(v => ({ typed:v, ok:false, right:"" }));
+    const pairs = []; vals.forEach((v,vi) => q.ans.forEach((a,ai) => pairs.push([simScore(v,a), vi, ai])));
+    pairs.sort((x,y)=>y[0]-x[0]); const usedV = new Set(), usedA = new Set();
+    for (const [sc,vi,ai] of pairs) { if (usedV.has(vi)||usedA.has(ai)) continue; if (sc < PASS(q.ans[ai])) continue; usedV.add(vi); usedA.add(ai); res[vi] = { typed:vals[vi], ok:true, exact: normD(vals[vi])===normD(q.ans[ai]), right:q.ans[ai] }; }
+    const miss = q.ans.filter((_,ai)=>!usedA.has(ai));
+    res.forEach(r => { if (!r.ok) { const g = grade1(r.typed, "", q.alts[0]); r.trap = g.trap && g.typed ? g.trap : null; r.right = miss.shift() || ""; } });
+  } else res = vals.map((v,i) => grade1(v, q.ans[i], q.alts[i]));
+  return { res, ok: res.every(r => r.ok) };
+}
+const initials = s => s.split(/\s+/).map(w => w ? (/^\d/.test(w) ? "#" : w[0]) + "…" : "").join(" ");
+(function buildGap(){
+  const add = q => { q.gap = true; q.tag = "điền từ"; q.ch = +q.s.split(".")[0]; q.a = 0; q.o = [q.ans.join(" | ")]; QBANK.push(q); QMAP[q.id] = q; };
+  const blankTxt = parts => parts.map(p => p.t!=null ? p.t : "……").join("");
+  for (const s of Object.keys(KHO)) {
+    KHO[s].d.forEach((D, di) => {
+      const P = parseD(D.d); const slots = P.map((p,i)=>p.s?i:-1).filter(i=>i>=0); if (!slots.length) return;
+      const full = cap(rd(P));
+      slots.forEach((i, n) => {
+        const parts = P.map((p,j) => p.t!=null ? {t:p.t} : (j===i ? {b:0} : {t:p.s[0]}));
+        add({ id:`G${s}d${di}s${n}`, s, lv:2, gk:"d", term:D.t, parts, ans:[P[i].s[0]], alts:[P[i].s.slice(1)], q:`${D.t}: ${blankTxt(parts)}`,
+          e:`Câu đầy đủ: ${full}.` + (P[i].s.length>1 ? ` Đề hay tráo thành: ${P[i].s.slice(1).map(x=>`"${x}"`).join(", ")}.` : "") });
+      });
+      if (slots.length >= 2) {
+        const parts = P.map((p,j) => p.t!=null ? {t:p.t} : {b:slots.indexOf(j)});
+        add({ id:`G${s}d${di}all`, s, lv:3, gk:"d", term:D.t, parts, ans:slots.map(j=>P[j].s[0]), alts:slots.map(j=>P[j].s.slice(1)), q:`${D.t}: ${blankTxt(parts)}`, e:`Câu đầy đủ: ${full}.` });
+      }
+    });
+    KHO[s].l.forEach((L, li) => {
+      const N = L.it.length; const listTxt = L.it.map((x,i)=>`(${i+1}) ${x}`).join("; ");
+      const ex = `${L.n} gồm ${N} ý${L.ord?" theo thứ tự":""}: ${listTxt}.` + (L.fk.length ? ` Không thuộc: ${L.fk.join("; ")}.` : "");
+      L.it.forEach((x, k) => add({ id:`G${s}l${li}i${k}`, s, lv:2, gk:"li", term:L.n, items:L.it, blank:[k], ord:true, ans:[x], alts:[L.fk], q:`Ý còn thiếu trong "${L.n}" (ý ${k+1}/${N})`, e:ex }));
+      if (N >= 2 && N <= 8) add({ id:`G${s}l${li}all`, s, lv:N>=5?4:3, gk:"la", term:L.n, items:L.it, blank:L.it.map((_,k)=>k), ord:L.ord, ans:L.it.slice(), alts:L.it.map(()=>L.fk), q:`Liệt kê đủ ${N} ý của "${L.n}"${L.ord?" (đúng thứ tự)":""}`, e:ex });
+    });
+  }
+})();
+
+/* ========== LẶP LẠI NGẮT QUÃNG (hộp Leitner) ========== */
+const DAY = 86400000;
+const dayStart = t => { const d = new Date(t); d.setHours(0,0,0,0); return d.getTime(); };
+const INT = [0,1,2,4,7,12];
 const TOTAL = QBANK.length;
 
 /* ========== STATE ========== */
@@ -2946,11 +3271,17 @@ S = Object.assign({ v:1, ans:{}, cp:{}, mid:{}, hl:{}, plan:{}, mocks:[], update
 let CFG = Object.assign({ gh:{ owner:"nghankhanh", repo:"ktct-progress", branch:"main", path:"progress.json", token:"" }, ai:{ key:"", model:"gemini-2.5-flash" } }, load(LSC) || {});
 function save(silent){ S.updated = now(); store(LS, S); if (!silent) scheduleSync(); updateBadges(); }
 function saveCfg(){ store(LSC, CFG); }
+function srsOf(id){ const r = S.ans[id]; if (!r) return null; if (r.bx === undefined) { const bx = r.st >= 2 ? 2 : 1; return { bx, due: dayStart(r.t) + INT[bx]*DAY }; } return { bx:r.bx, due:r.due }; }
 function record(id, ok){
-  const r = S.ans[id] || { c:0, w:0, st:0, t:0 };
+  const cur = srsOf(id); const r = S.ans[id] || { c:0, w:0, st:0, t:0 };
   if (ok) { r.c++; r.st++; } else { r.w++; r.st = 0; r.lw = now(); }
-  r.t = now(); S.ans[id] = r;
+  const today = dayStart(now());
+  if (!ok) r.bx = 1; else if (!cur) r.bx = 2; else if (cur.due <= today + DAY - 1) r.bx = Math.min(5, cur.bx + 1); else r.bx = cur.bx;
+  r.due = today + INT[r.bx]*DAY; r.t = now(); S.ans[id] = r;
 }
+const endToday = () => dayStart(now()) + DAY - 1;
+function dueList(){ const e = endToday(); return Object.keys(S.ans).filter(id => QMAP[id]).map(id => [id, srsOf(id)]).filter(([id,x]) => x && x.due <= e).sort((a,b) => (a[1].bx-b[1].bx) || (a[1].due-b[1].due)).map(x=>x[0]); }
+function boxStats(){ const b = [0,0,0,0,0,0]; for (const id in S.ans) { if (!QMAP[id]) continue; const x = srsOf(id); b[x.bx]++; } return b; }
 const inWrong = id => { const r = S.ans[id]; return !!(r && r.w > 0 && r.st < 2); };
 const wrongList = () => Object.keys(S.ans).filter(id => QMAP[id] && inWrong(id));
 function chStats(ch){
@@ -2986,40 +3317,58 @@ function diagram(d){
 /* ========== ROADMAP ========== */
 const L = (...s) => ({k:"learn", s});
 const QZ = (secs, n, tags) => ({k:"quiz", secs, n, tags});
-const PLAN = [
- ["2026-12-08","Khởi động: Nhập môn", [L("1.1","1.2","1.3"), QZ(["1.1","1.2","1.3"],20)]],
- ["2026-12-09","Hàng hóa & lượng giá trị", [L("2.1","2.2","2.3"), {k:"calc",t:["T1","T2"],n:10}, QZ(["2.1","2.2","2.3"],20)]],
- ["2026-12-10","Tiền & thị trường", [L("2.4","2.5","2.6","2.7","2.8"), {k:"calc",t:["T3"],n:5}, QZ(["2.4","2.5","2.6","2.7","2.8"],25)]],
- ["2026-12-11","Nguồn gốc GTTD", [L("3.1","3.2","3.3"), {k:"calc",t:["T10"],n:6}, QZ(["3.1","3.2","3.3"],20)]],
- ["2026-12-12","m', tuyệt đối, tương đối, tích lũy", [L("3.4","3.5"), {k:"calc",t:["T4","T5","T6","T7","T9"],n:15}, QZ(["3.4","3.5"],20)]],
- ["2026-12-13","Lợi nhuận, lợi tức, địa tô", [L("3.6"), {k:"calc",t:["T8","T11","T12"],n:12}, QZ(["3.6"],20)]],
- ["2026-12-14","Chốt Ch1 - 3", [{k:"wrong"}, {k:"quiz",chs:[1,2,3],n:40}]],
- ["2026-12-15","Độc quyền & độc quyền nhà nước", [L("4.1","4.2"), QZ(["4.1","4.2"],20)]],
- ["2026-12-16","5 đặc điểm độc quyền", [L("4.3","4.4"), QZ(["4.3","4.4"],25), {k:"quiz",chs:[1,2,3,4],n:30}]],
- ["2026-12-17","Ch5: khái niệm & tính tất yếu", [L("5.1","5.2"), QZ(["5.1","5.2"],25)]],
- ["2026-12-18","Ch5: 5 đặc trưng", [L("5.3","5.4"), QZ(["5.3","5.4"],30)]],
- ["2026-12-19","Ch5: thể chế", [L("5.5","5.6"), QZ(["5.5","5.6"],30)]],
- ["2026-12-20","Ch5: lợi ích kinh tế", [L("5.7","5.8"), QZ(["5.7","5.8"],30)]],
- ["2026-12-21","Ch5: vai trò Nhà nước + cập nhật", [L("5.9","5.10"), QZ(["5.9","5.10"],30)]],
- ["2026-12-22","Tổng ôn Ch5", [{k:"quiz",chs:[5],n:60}, {k:"wrong"}]],
- ["2026-12-23","Ch6: CMCN & mô hình CNH", [L("6.1","6.2","6.3"), QZ(["6.1","6.2","6.3"],30)]],
- ["2026-12-24","Ch6: CNH-HĐH ở VN", [L("6.4","6.5"), QZ(["6.4","6.5"],25)]],
- ["2026-12-25","Ch6: nội dung & CMCN 4.0", [L("6.6","6.7"), QZ(["6.6","6.7"],30)]],
- ["2026-12-26","Ch6: thực tiễn + tổng ôn", [L("6.8"), {k:"quiz",chs:[6],n:50}, {k:"wrong"}]],
- ["2026-12-27","Ch7: khái niệm & mức độ", [L("7.1","7.2"), QZ(["7.1","7.2"],30)]],
- ["2026-12-28","Ch7: tác động hai mặt", [L("7.3","7.4"), QZ(["7.3","7.4"],30)]],
- ["2026-12-29","Ch7: phương hướng & độc lập tự chủ", [L("7.5","7.6"), QZ(["7.5","7.6"],30)]],
- ["2026-12-30","Ch7: thị trường VN + bẫy liên chương", [L("7.7"), {k:"quiz",chs:[5,6,7],n:40,tags:["bẫy"]}]],
- ["2026-12-31","Sổ câu sai + tính toán", [{k:"wrong"}, {k:"calc",t:["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10","T11","T12"],n:20}]],
- ["2027-01-01","Đề thử số 1", [{k:"mock",n:50,min:60}]],
- ["2027-01-02","Chữa đề + lướt highlight Ch1 - 4", [{k:"wrong"}, {k:"flash",chs:[1,2,3,4]}]],
- ["2027-01-03","Đề thử số 2", [{k:"mock",n:50,min:60}]],
- ["2027-01-04","Chính sách & thị trường VN", [{k:"quiz",chs:[5,6,7],n:40,tags:["chính sách","VN","vận dụng"]}, {k:"flash",chs:[5,6,7]}]],
- ["2027-01-05","Đề thử số 3 + tính toán", [{k:"mock",n:50,min:60}, {k:"calc",t:["T4","T6","T8","T9","T12"],n:15}]],
- ["2027-01-06","Quét sạch sổ câu sai", [{k:"wrong"}, {k:"flash",chs:[1,2,3,4,5,6,7]}]],
- ["2027-01-07","Nhẹ nhàng, ngủ sớm", [{k:"flash",chs:[5,6,7]}, {k:"quiz",chs:[1,2,3,4,5,6,7],n:30,tags:["bẫy"]}]]
+const ALLT = ["T1","T2","T3","T4","T5","T6","T7","T8","T9","T10","T11","T12","T13","T14","T15","T16"];
+const LEARN = [
+ ["2026-12-12",["1.1","1.2","1.3","2.1","2.2","2.3"],"Nhập môn + hàng hóa",[{k:"calc",t:["T1","T2"],n:8}]],
+ ["2026-12-13",["2.4","2.5","2.6","2.7","2.8"],"Tiền và thị trường",[{k:"calc",t:["T3"],n:5}]],
+ ["2026-12-14",["3.1","3.2","3.3"],"Nguồn gốc GTTD, tiền công, chu chuyển",[{k:"calc",t:["T10","T13"],n:8}]],
+ ["2026-12-15",["3.4","3.5"],"m', 2 phương pháp, siêu ngạch, tích lũy",[{k:"calc",t:["T4","T5","T6","T7","T9","T14"],n:12}]],
+ ["2026-12-16",["3.6"],"Lợi nhuận, lợi tức, địa tô",[{k:"calc",t:["T8","T11","T12","T15","T16"],n:12}]],
+ ["2026-12-17",["4.1","4.2"],"Độc quyền, độc quyền nhà nước",[]],
+ ["2026-12-18",["4.3","4.4"],"5 đặc điểm và biểu hiện mới",[]],
+ ["2026-12-19",["5.1","5.2","5.3"],"Ch5: khái niệm, tất yếu, đặc trưng 1 - 2",[]],
+ ["2026-12-20",["5.4","5.5","5.6"],"Ch5: đặc trưng 3 - 5, thể chế",[]],
+ ["2026-12-21",["5.7","5.8"],"Ch5: lợi ích kinh tế",[]],
+ ["2026-12-22",["5.9","5.10"],"Ch5: vai trò Nhà nước, cập nhật",[]],
+ ["2026-12-23",["6.1","6.2","6.3"],"Ch6: CMCN, mô hình CNH",[]],
+ ["2026-12-24",["6.4","6.5","6.6"],"Ch6: CNH-HĐH ở VN",[]],
+ ["2026-12-25",["6.7","6.8"],"Ch6: CMCN 4.0, thực tế VN",[]],
+ ["2026-12-26",["7.1","7.2","7.3"],"Ch7: khái niệm, nội dung, tác động tích cực",[]],
+ ["2026-12-27",["7.4","7.5"],"Ch7: tác động tiêu cực, phương hướng",[]],
+ ["2026-12-28",["7.6","7.7"],"Ch7: độc lập tự chủ, thị trường VN",[]]
 ];
+const CONS = {
+ "2026-12-29":["Tổng ôn Ch1 - 4",[{k:"gap",chs:[1,2,3,4],n:40},{k:"quiz",chs:[1,2,3,4],n:30},{k:"calc",t:ALLT,n:15}]],
+ "2026-12-30":["Đề thử số 1",[{k:"mock",n:50,min:60},{k:"wrong"}]],
+ "2026-12-31":["Tổng ôn Ch5",[{k:"gap",chs:[5],n:40},{k:"quiz",chs:[5],n:40,tags:["bẫy","soi chữ","ai với ai"]}]],
+ "2027-01-01":["Đề thử số 2",[{k:"mock",n:50,min:60},{k:"wrong"}]],
+ "2027-01-02":["Tổng ôn Ch6 - 7",[{k:"gap",chs:[6,7],n:40},{k:"quiz",chs:[6,7],n:40,tags:["bẫy","soi chữ","ai với ai"]}]],
+ "2027-01-03":["Đề thử số 3",[{k:"mock",n:50,min:60},{k:"calc",t:ALLT,n:12}]],
+ "2027-01-04":["Liệt kê đủ ý toàn bộ danh sách",[{k:"gap",chs:[1,2,3,4,5,6,7],n:40,full:true},{k:"flash",chs:[1,2,3,4]}]],
+ "2027-01-05":["Đề thử số 4",[{k:"mock",n:50,min:60},{k:"gap",chs:[5,6,7],n:30}]],
+ "2027-01-06":["Quét sổ câu sai",[{k:"wrong"},{k:"flash",chs:[5,6,7]}]],
+ "2027-01-07":["Nhẹ nhàng, ngủ sớm",[{k:"flash",chs:[1,2,3,4,5,6,7]},{k:"quiz",chs:[5,6,7],n:20,tags:["bẫy"]}]]
+};
+const REV_OFF = [1,3,7,14];
+const addD = (ds, n) => { const d = new Date(ds+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()+n); return d.toISOString().slice(0,10); };
+const secRange = a => a.length > 2 ? a[0]+" - "+a[a.length-1] : a.join(", ");
+const PLAN = (function(){
+  const out = []; let d = "2026-12-12";
+  while (d <= "2027-01-07") {
+    const tasks = [{k:"srs"}]; const parts = [];
+    LEARN.forEach(g => REV_OFF.forEach((o,li) => { if (addD(g[0], o) === d) parts.push({ secs:g[1], lan:li+1 }); }));
+    if (parts.length) { const secs = [].concat(...parts.map(p=>p.secs)); tasks.push({ k:"rev", parts, secs, n:Math.min(40, 6*secs.length) }); }
+    const g = LEARN.find(x => x[0] === d); let title;
+    if (g) { title = g[2]; tasks.push(L(...g[1]), {k:"gap", secs:g[1], n:Math.min(30, 8*g[1].length)}, QZ(g[1], Math.min(25, 7*g[1].length))); g[3].forEach(t => tasks.push(t)); }
+    else { title = CONS[d][0]; CONS[d][1].forEach(t => tasks.push(t)); }
+    out.push([d, title, tasks]); d = addD(d, 1);
+  }
+  return out;
+})();
 function taskLabel(t){
+  if (t.k==="srs") return `Ôn câu đến hạn hôm nay (${dueList().length} câu, lặp lại ngắt quãng)`;
+  if (t.k==="rev") return `Ôn lặp lại ${t.parts.map(p=>`mục ${secRange(p.secs)} (lần ${p.lan})`).join(", ")}: điền từ + soi chữ ${t.n} câu`;
+  if (t.k==="gap") return `Điền từ ${t.secs ? "mục "+secRange(t.secs) : "chương "+t.chs.join(", ")}: ${t.n} câu${t.full?" liệt kê đủ ý":""}`;
   if (t.k==="learn") return `Học lý thuyết ${t.s.join(", ")} (có câu hỏi chốt)`;
   if (t.k==="quiz") return `Làm ${t.n} câu ${t.secs ? "mục "+t.secs.join(", ") : "chương "+t.chs.join(", ")}${t.tags?" · loại "+t.tags.join(", "):""}`;
   if (t.k==="calc") return `Luyện ${t.n} bài tính toán (${t.t.map(x=>window.CALC_TEMPLATES[x].title).join(", ")})`;
@@ -3028,10 +3377,12 @@ function taskLabel(t){
   if (t.k==="flash") return `Lướt highlight chương ${t.chs.join(", ")}`;
   return "";
 }
+const pkey = (di, ti) => PLAN[di][0] + "#" + ti;
 function taskDone(di, ti){
   const t = PLAN[di][2][ti];
   if (t.k==="learn" && t.s.every(s => S.cp[s] && S.cp[s].passed)) return true;
-  return !!S.plan[di+"-"+ti];
+  if (t.k==="srs" && di === todayIdx() && S.ans && Object.keys(S.ans).length && !dueList().length) return true;
+  return !!S.plan[pkey(di, ti)];
 }
 function todayIdx(){ const t = new Date(); const ds = t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); let i = PLAN.findIndex(p => p[0] === ds); if (i < 0) i = ds < PLAN[0][0] ? 0 : PLAN.length - 1; return i; }
 function taskHTML(di, ti){
@@ -3080,6 +3431,7 @@ function home(){
     <div class="card stat"><div class="n">${g.wrong}</div><div class="l">câu trong sổ sai</div></div>
     <div class="card stat"><div class="n">${g.cp}<small style="font-size:16px">/${SEC_ORDER.length}</small></div><div class="l">mục đã qua câu hỏi chốt</div></div>
   </section>
+  ${srsCard()}
   <section class="card">
     <div class="row between"><h3>Hôm nay · Ngày ${di+1}/${PLAN.length}</h3><span class="chip">${p[0].split("-").reverse().join("/")}</span></div>
     <p class="muted" style="margin:4px 0 12px">${esc(p[1])}</p>
@@ -3090,9 +3442,34 @@ function home(){
 `;
 }
 
+function timeline(){
+  const ti = todayIdx(); const dates = PLAN.map(p=>p[0]);
+  const head = dates.map((d,i)=>`<th class="${i===ti?"now":""}">${d.slice(8)}<br><small>${d.slice(5,7)}</small></th>`).join("");
+  const rows = LEARN.map(g => `<tr><td class="lab">${secRange(g[1])}</td>${dates.map((d,i) => { const o = REV_OFF.findIndex(x => addD(g[0],x) === d); const c = d === g[0] ? `<span class="tl h">H</span>` : o >= 0 ? `<span class="tl r${o+1}">${o+1}</span>` : ""; return `<td class="${i===ti?"now":""}">${c}</td>`; }).join("")}</tr>`).join("");
+  return `<div class="tlwrap"><table class="tlt"><tr><th class="lab">Mục</th>${head}</tr>${rows}</table></div>
+  <div class="legend" style="margin-top:8px"><span><span class="tl h">H</span> học mới</span><span><span class="tl r1">1</span> ôn sau 1 ngày</span><span><span class="tl r2">2</span> sau 3 ngày</span><span><span class="tl r3">3</span> sau 7 ngày</span><span><span class="tl r4">4</span> sau 14 ngày</span></div>`;
+}
+const BOXL = ["","1 ngày","2 ngày","4 ngày","7 ngày","12 ngày"];
+function boxBar(b){
+  const tot = b.reduce((x,y)=>x+y,0); const unseen = TOTAL - tot;
+  if (!tot) return `<p class="muted">Chưa có câu nào. Làm câu đầu tiên là hệ thống tự xếp lịch ôn.</p>`;
+  const cols = ["","var(--pink)","var(--yel)","var(--blue)","var(--mint)","var(--mint2)"];
+  return `<div class="boxbar">${[1,2,3,4,5].map(k=>b[k]?`<span style="flex:${b[k]};background:${cols[k]}" title="Hộp ${k}: ${b[k]} câu"></span>`:"").join("")}</div>
+  <div class="legend" style="margin-top:8px">${[1,2,3,4,5].map(k=>`<span><i class="sw" style="background:${cols[k]}"></i>Hộp ${k}: <b>${b[k]}</b> (ôn lại sau ${BOXL[k]})</span>`).join("")}<span>Chưa làm: <b>${unseen}</b></span></div>`;
+}
+function srsCard(){
+  const due = dueList().length; const b = boxStats(); const seen = b.reduce((x,y)=>x+y,0); const unseen = TOTAL - seen;
+  const quota = Math.ceil(unseen / Math.max(1, daysLeft() - 3));
+  return `<section class="card"><div class="row between"><h3>Ôn lặp lại hôm nay</h3><span class="chip ${due?"pink":"mint"}">${due} câu đến hạn</span></div>
+  <p class="muted" style="margin:4px 0 10px">Câu đúng được đẩy lên hộp cao, ôn thưa dần. Câu sai quay về hộp 1, ôn lại ngay hôm sau. Để kịp ôn hết trước thi, mỗi ngày nên làm thêm khoảng <b>${quota}</b> câu mới.</p>
+  ${boxBar(b)}
+  <div class="row" style="margin-top:12px"><button class="btn pink" data-act="srs-go" ${due?"":"disabled"}>Ôn ${Math.min(due,50)} câu đến hạn</button><button class="btn" data-act="srs-new" data-n="${Math.min(60,Math.max(10,quota))}">Làm ${Math.min(60,Math.max(10,quota))} câu mới</button><button class="btn yel" data-act="gap-all" data-k="d">Điền từ 20 câu</button></div></section>`;
+}
 function plan(){
-  const ti = todayIdx();
-  return `<section class="card"><h2>Lộ trình 31 ngày</h2><p class="muted">8/12/2026 → 7/1/2027 · thi 8/1/2027</p>
+  const ti = todayIdx(); const b = boxStats();
+  return `<section class="card"><h2>Mốc ôn lặp lại</h2><p class="muted">Mỗi nhóm mục được học 1 lần rồi ôn lại sau 1, 3, 7, 14 ngày. Ngoài ra từng câu bạn đã làm có lịch riêng (hộp 1 → 5: ôn lại sau 1, 2, 4, 7, 12 ngày; sai là về hộp 1).</p>${timeline()}</section>
+  <section class="card"><h3>Từng câu đang ở hộp nào</h3>${boxBar(b)}</section>
+  <section class="card"><h2>Lộ trình ${PLAN.length} ngày</h2><p class="muted">12/12/2026 → 7/1/2027 · thi 8/1/2027</p>
   ${PLAN.map((p,di)=>`<div class="day ${di===ti?"today":""}"><div class="dd">${p[0].slice(8)}/${p[0].slice(5,7)}<small>Ngày ${di+1}${di===ti?" · hôm nay":""}</small></div><div><b>${esc(p[1])}</b><div style="margin-top:8px">${p[2].map((_,k)=>taskHTML(di,k)).join("")}</div></div></div>`).join("")}</section>`;
 }
 
@@ -3105,7 +3482,7 @@ function learn(){
 let MID = {};   // câu chặn giữa mục
 let CP = null;  // checkpoint cuối mục
 function pickFor(sec, n, avoid){
-  let pool = QBANK.filter(q => q.s === sec && !q.tpl && !(avoid||[]).includes(q.id));
+  let pool = QBANK.filter(q => q.s === sec && !q.tpl && !q.gap && !(avoid||[]).includes(q.id));
   const pref = pool.filter(q => q.lv >= 2 && ["hiểu","bẫy","vận dụng","chính sách","so sánh"].includes(q.tag) && !(S.ans[q.id] && S.ans[q.id].st >= 2));
   const base = pref.length >= n ? pref : pool;
   return shuffle(base).slice(0, n).map(q => q.id);
@@ -3135,7 +3512,7 @@ function section(h){
     <div class="box trap"><h4>Bẫy hay gặp</h4><ul>${(s.trap||[]).map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>
     ${s.pol?`<div class="box pol"><h4>Nhà nước nên làm gì để...</h4><ul>${s.pol.map(t=>`<li>${esc(t)}</li>`).join("")}</ul></div>`:`<div class="box"><h4>Tự giải thích lại</h4><p style="margin:0" class="muted">Viết ở ô cuối trang để AI chấm.</p></div>`}
   </section>
-  ${KHO[s.id]?`<section class="card kho" style="margin-top:16px"><div class="row between"><h3 style="margin:0">Học thuộc chắc mục ${s.id}</h3><button class="btn sm yel" data-act="kho-sec" data-s="${s.id}">Soi chữ mục này (${QBANK.filter(q=>q.kho&&q.s===s.id).length} câu)</button></div><p class="muted" style="margin:6px 0 0">Chữ vàng là cụm đề hay tráo. Gạch đỏ là ý hay bị trộn vào nhưng KHÔNG thuộc danh sách.</p>${khoBlock(s.id)}</section>`:""}
+  ${KHO[s.id]?`<section class="card kho" style="margin-top:16px"><div class="row between"><h3 style="margin:0">Học thuộc chắc mục ${s.id}</h3><div class="row"><button class="btn sm yel" data-act="kho-sec" data-s="${s.id}">Soi chữ mục này (${QBANK.filter(q=>q.kho&&q.s===s.id).length} câu)</button><button class="btn sm pink" data-act="gap-sec" data-s="${s.id}">Điền từ mục này (${QBANK.filter(q=>q.gap&&q.s===s.id).length} câu)</button></div></div><p class="muted" style="margin:6px 0 0">Chữ vàng là cụm đề hay tráo. Gạch đỏ là ý hay bị trộn vào nhưng KHÔNG thuộc danh sách.</p>${khoBlock(s.id)}</section>`:""}
   <section class="card cp" style="margin-top:26px"><span class="tag">Câu hỏi chốt mục ${s.id}</span><div id="cpBox">${cpHTML()}</div></section>
   <section class="card"><h3>Giải thích lại bằng lời của bạn</h3>
     <div class="field"><textarea id="feyn" placeholder="Ví dụ: Kinh tế nhà nước giữ vai trò chủ đạo nghĩa là..."></textarea></div>
@@ -3194,8 +3571,8 @@ function khoPage(h){
   const n = t => QBANK.filter(q=>q.kho&&q.ch===c.ch&&q.tag===t).length;
   return `<section class="card"><h2>Học thuộc chắc</h2><p class="muted">Định nghĩa đúng từng chữ và các danh sách đếm số. Bật "Che đáp án" để tự nhớ, chạm vào chỗ bị che để mở.</p>
   <div class="filter">${THEORY.map(x=>`<a class="chip ${x.ch===c.ch?"on":""}" href="#/kho/${x.ch}">Ch${x.ch}</a>`).join("")}</div>
-  <div class="row" style="margin-top:12px"><button class="btn sm ${KHO_HIDE?"pink":""}" data-act="kho-hide">${KHO_HIDE?"Đang che đáp án":"Che đáp án"}</button><button class="btn sm yel" data-act="kho-ch" data-ch="${c.ch}" data-t="soi chữ">Soi chữ Ch${c.ch} (${n("soi chữ")})</button><button class="btn sm blue" data-act="kho-ch" data-ch="${c.ch}" data-t="ai với ai">Ai với ai Ch${c.ch} (${n("ai với ai")})</button></div></section>
-  <div class="kho ${KHO_HIDE?"hide-ans":""}">${c.sections.filter(s=>KHO[s.id]).map(s=>`<section class="card"><div class="row between"><a href="#/sec/${s.id}"><b>${s.id}</b> ${esc(s.title)}</a><button class="btn sm ghost" data-act="kho-sec" data-s="${s.id}">Luyện mục này</button></div>${khoBlock(s.id)}</section>`).join("")}</div>`;
+  <div class="row" style="margin-top:12px"><button class="btn sm ${KHO_HIDE?"pink":""}" data-act="kho-hide">${KHO_HIDE?"Đang che đáp án":"Che đáp án"}</button><button class="btn sm yel" data-act="kho-ch" data-ch="${c.ch}" data-t="soi chữ">Soi chữ Ch${c.ch} (${n("soi chữ")})</button><button class="btn sm blue" data-act="kho-ch" data-ch="${c.ch}" data-t="ai với ai">Ai với ai Ch${c.ch} (${n("ai với ai")})</button><button class="btn sm pink" data-act="gap-all" data-k="any" data-ch="${c.ch}">Điền từ Ch${c.ch} (${QBANK.filter(q=>q.gap&&q.ch===c.ch).length})</button></div></section>
+  <div class="kho ${KHO_HIDE?"hide-ans":""}">${c.sections.filter(s=>KHO[s.id]).map(s=>`<section class="card"><div class="row between"><a href="#/sec/${s.id}"><b>${s.id}</b> ${esc(s.title)}</a><div class="row"><button class="btn sm ghost" data-act="kho-sec" data-s="${s.id}">Trắc nghiệm mục này</button><button class="btn sm ghost" data-act="gap-sec" data-s="${s.id}">Điền từ mục này</button></div></div>${khoBlock(s.id)}</section>`).join("")}</div>`;
 }
 khoPage.after = () => { document.querySelectorAll(".hide-ans mark.k, .hide-ans .kl li").forEach(el => el.addEventListener("click", () => el.classList.toggle("show"))); };
 /* ---------- PRACTICE ---------- */
@@ -3203,10 +3580,10 @@ let PF = { chs:[1,2,3,4,5,6,7], lv:[1,2,3,4], tags:[], n:20, mode:"new" };
 let SES = null;
 function practice(){
   const pool = filterPool();
-  return `<section class="card"><h2>Luyện tập</h2><p class="muted">${TOTAL} câu · ${QBANK.filter(q=>!q.tpl).length} lý thuyết + ${QBANK.filter(q=>q.tpl).length} tính toán</p>
+  return `<section class="card"><h2>Luyện tập</h2><p class="muted">${TOTAL} câu · ${QBANK.filter(q=>!q.tpl&&!q.gap).length} trắc nghiệm lý thuyết + ${QBANK.filter(q=>q.gap).length} điền từ + ${QBANK.filter(q=>q.tpl).length} tính toán</p>
   <div class="fl">Chương</div><div class="filter">${[1,2,3,4,5,6,7].map(c=>`<button class="chip ${PF.chs.includes(c)?"on":""}" data-act="pf" data-k="chs" data-v="${c}">Ch${c}${c>=5?" ★":""}</button>`).join("")}</div>
   <div class="fl">Mức độ</div><div class="filter">${[1,2,3,4].map(l=>`<button class="chip ${PF.lv.includes(l)?"on":""}" data-act="pf" data-k="lv" data-v="${l}">${LV[l]}</button>`).join("")}</div>
-  <div class="fl">Loại câu (bỏ trống = tất cả)</div><div class="filter">${TAGS.map(t=>`<button class="chip ${PF.tags.includes(t)?"on":""}" data-act="pf" data-k="tags" data-v="${t}">${t==="bẫy"?"bẫy (đọc kiểu gì cũng đúng)":t==="chính sách"?"chính sách: nên làm gì":t==="VN"?"thị trường VN":t==="đề 600"?"bộ 600 câu (đề cũ)":t==="soi chữ"?"soi từng chữ":t==="ai với ai"?"ai với ai (thuộc nhóm nào)":t}</button>`).join("")}</div>
+  <div class="fl">Loại câu (bỏ trống = tất cả)</div><div class="filter">${TAGS.map(t=>`<button class="chip ${PF.tags.includes(t)?"on":""}" data-act="pf" data-k="tags" data-v="${t}">${t==="bẫy"?"bẫy (đọc kiểu gì cũng đúng)":t==="chính sách"?"chính sách: nên làm gì":t==="VN"?"thị trường VN":t==="đề 600"?"bộ 600 câu (đề cũ)":t==="soi chữ"?"soi từng chữ":t==="ai với ai"?"ai với ai (thuộc nhóm nào)":t==="điền từ"?"điền từ (gõ đáp án)":t}</button>`).join("")}</div>
   <div class="fl">Cách chọn câu</div><div class="filter">${[["new","Ưu tiên câu chưa làm"],["rand","Ngẫu nhiên"],["weak","Ưu tiên câu hay sai"]].map(([k,l])=>`<button class="chip ${PF.mode===k?"on":""}" data-act="pf1" data-k="mode" data-v="${k}">${l}</button>`).join("")}</div>
   <div class="fl">Số câu</div><div class="filter">${[10,20,30,40,60].map(n=>`<button class="chip ${PF.n===n?"on":""}" data-act="pf1" data-k="n" data-v="${n}">${n}</button>`).join("")}</div>
   <div class="row" style="margin-top:18px"><button class="btn pink" data-act="start" ${pool.length?"":"disabled"}>Bắt đầu (${Math.min(PF.n,pool.length)}/${pool.length} câu phù hợp)</button></div></section>
@@ -3214,6 +3591,7 @@ function practice(){
    <div class="card"><h3>Đề thử</h3><p class="muted">50 câu · 60 phút · Ch5 - 7 chiếm ~2/3</p><button class="btn" data-act="mock" data-n="50" data-m="60">Làm đề thử</button></div>
    <div class="card"><h3>Bẫy liên chương 5 - 6 - 7</h3><p class="muted">Câu trộn nội dung Ch5, Ch6, Ch7.</p><button class="btn yel" data-act="trap567">Luyện 30 câu bẫy</button></div>
    <div class="card"><h3>Soi từng chữ & Ai với ai</h3><p class="muted">${QBANK.filter(q=>q.tag==="soi chữ").length} câu tráo chữ định nghĩa · ${QBANK.filter(q=>q.tag==="ai với ai").length} câu phân biệt danh sách</p><div class="row"><button class="btn yel" data-act="kho-all" data-t="soi chữ">Soi chữ 30 câu</button><button class="btn blue" data-act="kho-all" data-t="ai với ai">Ai với ai 30 câu</button></div></div>
+   <div class="card"><h3>Điền từ (gõ đáp án)</h3><p class="muted">${QBANK.filter(q=>q.gap&&q.gk==="d").length} câu điền cụm vào định nghĩa · ${QBANK.filter(q=>q.gap&&q.gk!=="d").length} câu điền ý vào danh sách. Gõ không dấu vẫn được chấm.</p><div class="row"><button class="btn yel" data-act="gap-all" data-k="d">Điền cụm 20 câu</button><button class="btn blue" data-act="gap-all" data-k="la">Liệt kê đủ ý 15 câu</button><button class="btn" data-act="gap-all" data-k="d" data-ch="5,6,7">Điền từ Ch5 - 7</button></div></div>
    <div class="card"><h3>Bộ 600 câu</h3><p class="muted">${QBANK.filter(q=>q.tag==="đề 600").length} câu đề cũ, đáp án đã soát lại</p><button class="btn blue" data-act="de600">Làm 40 câu</button></div>
   </section>
   ${S.mocks.length?`<section class="card"><h3>Lịch sử đề thử</h3>${S.mocks.slice(-8).reverse().map(m=>`<div class="wq row between"><span>${new Date(m.t).toLocaleString("vi-VN")}</span><b>${m.r}/${m.n} (${pctf(m.r,m.n)}%)</b></div>`).join("")}</section>`:""}`;
@@ -3228,13 +3606,13 @@ function choose(pool, n, mode){
 }
 function startSession(ids, opt){
   if (!ids.length) { toast("Không có câu nào phù hợp bộ lọc"); return; }
-  SES = Object.assign({ ids, i:0, ans:{}, perms:{}, mode:"practice", start:now(), title:"Luyện tập" }, opt||{});
+  SES = Object.assign({ ids, i:0, ans:{}, perms:{}, gres:{}, hint:{}, prev:{}, mode:"practice", start:now(), title:"Luyện tập" }, opt||{});
   ids.forEach(id => SES.perms[id] = optPerm(QMAP[id]));
   go("#/quiz");
 }
 function mockIds(n){
   const w = {1:.04,2:.10,3:.12,4:.08,5:.26,6:.20,7:.20}; let ids = [];
-  for (const ch in w) { const k = Math.round(n*w[ch]); const pool = QBANK.filter(q => q.ch === +ch); ids = ids.concat(choose(pool, k, "new").map(q=>q.id)); }
+  for (const ch in w) { const k = Math.round(n*w[ch]); const pool = QBANK.filter(q => q.ch === +ch && !q.gap); ids = ids.concat(choose(pool, k, "new").map(q=>q.id)); }
   return shuffle(ids).slice(0, n);
 }
 function quiz(){
@@ -3246,15 +3624,31 @@ function quiz(){
   <div class="progress" style="margin:10px 0 14px"><span style="width:${pctf(answered,SES.ids.length)}%"></span></div>
   <section class="card">
     <div class="qhead"><span class="chip ${CHC[q.ch]}">Ch${q.ch} · ${q.s}</span><span class="chip yel">${LV[q.lv]}</span><span class="chip ${q.tag==="bẫy"?"pink":q.tag==="tính toán"?"blue":""}">${q.tag}</span>${inWrong(id)?'<span class="chip pink">trong sổ sai</span>':""}</div>
-    <div class="qtext">${esc(q.q)}</div>
-    ${optsHTML(q, SES.perms[id], exam ? undefined : ch, "ans")}
+    ${q.gap ? gapHTML(q, id) : `<div class="qtext">${esc(q.q)}</div>
+    ${optsHTML(q, SES.perms[id], exam ? undefined : ch, "ans")}`}
     ${exam && ch!==undefined ? `<p class="muted" style="margin-top:8px">Đã chọn: ${"ABCD"[SES.perms[id].indexOf(ch)]}. Có thể đổi trước khi nộp.</p>` : ""}
-    ${!exam && ch!==undefined ? explHTML(q, ch, true) : ""}
-    <div class="row between" style="margin-top:16px"><button class="btn ghost" data-act="prev" ${SES.i?"":"disabled"}>← Trước</button><small class="muted">Phím <span class="kbd">1</span>-<span class="kbd">4</span> chọn · <span class="kbd">Enter</span> tiếp</small><button class="btn pink" data-act="next">${SES.i===SES.ids.length-1?(exam?"Nộp bài":"Xem kết quả"):"Tiếp →"}</button></div>
+    ${!exam && ch!==undefined && !q.gap ? explHTML(q, ch, true) : ""}
+    <div class="row between" style="margin-top:16px"><button class="btn ghost" data-act="prev" ${SES.i?"":"disabled"}>← Trước</button><small class="muted">${q.gap?`Gõ xong bấm <span class="kbd">Enter</span> để chấm, <span class="kbd">Enter</span> lần nữa để sang câu`:`Phím <span class="kbd">1</span>-<span class="kbd">4</span> chọn · <span class="kbd">Enter</span> tiếp`}</small><button class="btn pink" data-act="next">${SES.i===SES.ids.length-1?(exam?"Nộp bài":"Xem kết quả"):"Tiếp →"}</button></div>
   </section>
   ${exam||SES.ids.length>12?`<section class="card"><div class="qnav">${SES.ids.map((x,k)=>{ const a=SES.ans[x]; let c=a!==undefined?"a":""; if(!exam&&a!==undefined) c=a===QMAP[x].a?"r":"w"; return `<button class="${c} ${k===SES.i?"cur":""}" data-act="jump" data-k="${k}">${k+1}</button>`; }).join("")}</div></section>`:""}`;
 }
-quiz.after = () => { if (SES && SES.mode === "exam") tick(); if (SES && SES.mode==="exam" && SES.ans[SES.ids[SES.i]]!==undefined) { const id=SES.ids[SES.i]; const k=SES.perms[id].indexOf(SES.ans[id]); const b=document.querySelectorAll(".opt")[k]; if(b) b.classList.add("sel"); } };
+function gapInput(id, b, ans){ const ph = SES.hint[id] ? initials(ans) : "gõ vào đây"; const w = Math.max(10, Math.min(46, ans.length + 2)); return `<input class="gapin" data-b="${b}" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${esc(ph)}" style="width:${w}ch">`; }
+function gapRes(r){ return `<span class="gres ${r.ok?"ok":"no"}">${esc(r.typed||"(bỏ trống)")}</span>${r.ok && r.exact ? "" : ` <span class="gright">→ ${esc(r.right)}</span>`}${r.trap ? ` <span class="chip pink">dính bẫy</span>` : ""}`; }
+function gapHTML(q, id){
+  const g = SES.gres[id]; const R = g ? g.res : null;
+  let body;
+  if (q.gk === "d") body = `<div class="gterm">${esc(q.term)}</div><div class="gsent">${q.parts.map(p => p.t!=null ? esc(p.t) : (R ? gapRes(R[p.b]) : gapInput(id, p.b, q.ans[p.b]))).join("")}</div>`;
+  else if (q.gk === "li") body = `<div class="gterm">${esc(q.term)} <small>(${q.items.length} ý${q.ord?"":""})</small></div><ol class="glist">${q.items.map((x,k) => `<li>${q.blank.includes(k) ? (R ? gapRes(R[0]) : gapInput(id, 0, x)) : esc(x)}</li>`).join("")}</ol>`;
+  else body = `<div class="gterm">${esc(q.term)} <small>(${q.items.length} ý${q.ord?", đúng thứ tự":", thứ tự nào cũng được"})</small></div><ol class="glist">${q.items.map((x,k) => `<li>${R ? gapRes(R[k]) : gapInput(id, k, x)}</li>`).join("")}</ol>`;
+  const tr = R ? R.filter(r => r.trap).map(r => `"${r.typed}" là phương án đề hay dùng để tráo, đúng phải là "${r.right}".`) : [];
+  return `<div class="qtext" style="font-size:14px">${q.gk==="d"?"Gõ cụm còn thiếu":q.gk==="li"?"Gõ ý còn thiếu":"Gõ đủ các ý"}<span class="muted" style="font-size:12px"> · gõ không dấu, viết tắt (XHCN, KTTT, DN...) vẫn được chấm</span></div>
+  <div class="gapbox">${body}</div>
+  ${!g ? `<div class="row" style="margin-top:12px"><button class="btn pink" data-act="gap-check">Chấm</button><button class="btn sm ghost" data-act="gap-hint" ${SES.hint[id]?"disabled":""}>Gợi ý chữ cái đầu</button></div>`
+  : `<div class="expl ${g.ok?"ok":"no"}"><h4>${g.ok?(R.every(r=>r.exact)?"Chuẩn từng chữ.":"Đúng ý. Xem lại chữ chuẩn của giáo trình ở trên."):"Chưa đúng."}</h4>${tr.length?`<div><b>Dính bẫy:</b> ${esc(tr.join(" "))}</div>`:""}${g.ok?"":`<div>Đáp án: <b>${esc(q.ans.join(" | "))}</b></div>`}<div style="margin-top:4px">${esc(q.e)}</div>
+    <div class="row" style="margin-top:10px">${g.ok?"":`<button class="btn sm" data-act="gap-override">Mình đúng, chấm lại</button>`}<button class="btn sm pink" data-act="ask-q" data-id="${q.id}" data-c="-1">Hỏi AI về câu này</button><a class="btn sm ghost" href="#/sec/${q.s}">Xem lý thuyết mục ${q.s}</a></div></div>`}`;
+}
+quiz.after = () => {
+  if (SES && !SES.finished) { const q = QMAP[SES.ids[SES.i]]; if (q && q.gap && !SES.gres[q.id]) { const f = document.querySelector(".gapin"); if (f) f.focus({preventScroll:true}); } } if (SES && SES.mode === "exam") tick(); if (SES && SES.mode==="exam" && SES.ans[SES.ids[SES.i]]!==undefined) { const id=SES.ids[SES.i]; const k=SES.perms[id].indexOf(SES.ans[id]); const b=document.querySelectorAll(".opt")[k]; if(b) b.classList.add("sel"); } };
 function tick(){ clearInterval(tick._t); const f = () => { if (!SES || SES.mode!=="exam") return clearInterval(tick._t); const left = Math.max(0, SES.start + SES.min*60000 - now()); const el=$("#timer"); if (el) el.textContent = `${Math.floor(left/60000)}:${String(Math.floor(left/1000)%60).padStart(2,"0")}`; if (!left) { clearInterval(tick._t); finish(); } }; f(); tick._t = setInterval(f, 1000); }
 function finish(){
   if (!SES) return; clearInterval(tick._t);
@@ -3271,13 +3665,13 @@ function result(){
   <div class="row" style="margin-top:14px">${wrong.length?`<button class="btn pink" data-act="redo-wrong">Làm lại ${wrong.length} câu sai</button>`:""}<a class="btn" href="#/practice">Phiên mới</a><a class="btn yel" href="#/wrong">Sổ câu sai</a></div>
   <div style="position:absolute;right:30px;top:24px">${star("#D3EDE0",80,10)}</div></section>
   <section class="card"><h3>Theo chương</h3>${Object.keys(by).sort().map(c=>`<div class="chrow"><b>Chương ${c}</b><div class="bar m"><span style="width:${pctf(by[c].r,by[c].n)}%"></span></div><small>${by[c].r}/${by[c].n}</small></div>`).join("")}</section>
-  ${wrong.length||skip.length?`<section class="card"><h3>Câu cần xem lại</h3>${wrong.concat(skip).map(id=>{ const q=QMAP[id]; const ch=SES.ans[id]; return `<div class="wq"><div class="row"><span class="chip">${q.s}</span><span class="chip">${q.tag}</span>${ch===undefined?'<span class="chip yel">bỏ trống</span>':""}</div><div style="margin:6px 0"><b>${esc(q.q)}</b></div>${ch!==undefined?`<div class="muted">Bạn chọn: ${esc(q.o[ch])}</div>`:""}<div>Đúng: <b>${esc(q.o[q.a])}</b></div><div class="muted">${esc(q.e)}</div>${q.steps?`<ol class="steps">${q.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:""}<button class="btn sm pink" style="margin-top:6px" data-act="ask-q" data-id="${id}" data-c="${ch===undefined?-1:ch}">Hỏi AI</button></div>`; }).join("")}</section>`:""}`;
+  ${wrong.length||skip.length?`<section class="card"><h3>Câu cần xem lại</h3>${wrong.concat(skip).map(id=>{ const q=QMAP[id]; const ch=SES.ans[id]; return `<div class="wq"><div class="row"><span class="chip">${q.s}</span><span class="chip">${q.tag}</span>${ch===undefined?'<span class="chip yel">bỏ trống</span>':""}</div><div style="margin:6px 0"><b>${esc(q.q)}</b></div>${ch!==undefined?`<div class="muted">${q.gap?"Bạn điền: "+esc(SES.gres[id]?SES.gres[id].res.map(r=>r.typed||"(trống)").join(" | "):""):"Bạn chọn: "+esc(q.o[ch])}</div>`:""}<div>Đúng: <b>${esc(q.o[q.a])}</b></div><div class="muted">${esc(q.e)}</div>${q.steps?`<ol class="steps">${q.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:""}<button class="btn sm pink" style="margin-top:6px" data-act="ask-q" data-id="${id}" data-c="${ch===undefined?-1:ch}">Hỏi AI</button></div>`; }).join("")}</section>`:""}`;
 }
 
 /* ---------- CALC ---------- */
 function calc(h){
   if (h[1]) return calcLesson(h[1]);
-  return `<section class="card"><h2>Tính toán, giảng kỹ từng bước</h2><p class="muted">9 dạng · ${QBANK.filter(q=>q.tpl).length} bài có lời giải</p></section>
+  return `<section class="card"><h2>Tính toán, giảng kỹ từng bước</h2><p class="muted">${window.CALC_LESSONS.length} dạng · ${QBANK.filter(q=>q.tpl).length} bài có lời giải</p></section>
   <section class="grid g3" style="margin-top:16px">${window.CALC_LESSONS.map((l,i)=>`<a class="card" style="text-decoration:none;color:inherit" href="#/calc/${l.id}"><div class="row between"><span class="chip ${["blue","mint","yel","pink"][i%4]}">Ch${l.ch}</span><span class="serif" style="font-size:30px">${i+1}</span></div><h3 style="margin-top:10px">${esc(l.title)}</h3><small>${l.tpl.length} dạng bài · ${l.tpl.reduce((s,t)=>s+QBANK.filter(q=>q.tpl===t).length,0)} bài</small></a>`).join("")}</section>
   <section class="card"><button class="btn pink" data-act="calc-all">Trộn 20 bài tính toán</button></section>`;
 }
@@ -3353,9 +3747,12 @@ $("#hlTool").addEventListener("click", e => {
 const ACT = {
   "continue"(){ const s = SEC_ORDER.find(id => !(S.cp[id] && S.cp[id].passed)); go("#/sec/" + (s || SEC_ORDER[0])); },
   "quick"(el){ startSession(choose(QBANK, +el.dataset.n, "new").map(q=>q.id), { title:"Luyện nhanh" }); },
-  "task-tick"(el){ const k = el.dataset.k; S.plan[k] = !S.plan[k]; save(); render(); },
-  "task-go"(el){ const [di,ti] = el.dataset.k.split("-").map(Number); const t = PLAN[di][2][ti]; const key = el.dataset.k;
-    if (t.k === "learn") { const s = t.s.find(id => !(S.cp[id] && S.cp[id].passed)) || t.s[0]; go("#/sec/" + s); }
+  "task-tick"(el){ const [di,ti] = el.dataset.k.split("-").map(Number); const k = pkey(di,ti); S.plan[k] = !S.plan[k]; save(); render(); },
+  "task-go"(el){ const [di,ti] = el.dataset.k.split("-").map(Number); const t = PLAN[di][2][ti]; const key = pkey(di, ti);
+    if (t.k === "srs") { const ids = dueList(); if (!ids.length) { S.plan[key] = true; save(); toast("Hôm nay không còn câu đến hạn"); render(); return; } startSession(ids.slice(0,50), { title:"Ôn câu đến hạn", task:key }); }
+    else if (t.k === "rev") { const g = QBANK.filter(q => t.secs.includes(q.s) && q.gap), m = QBANK.filter(q => t.secs.includes(q.s) && !q.gap && !q.tpl && (q.kho || ["bẫy","so sánh","hiểu"].includes(q.tag))); startSession(shuffle(choose(g, Math.ceil(t.n/2), "weak").concat(choose(m, Math.floor(t.n/2), "weak"))).map(q=>q.id), { title:"Ôn lặp lại", task:key }); }
+    else if (t.k === "gap") { const pool = QBANK.filter(q => q.gap && (t.secs ? t.secs.includes(q.s) : t.chs.includes(q.ch)) && (!t.full || q.gk === "la")); startSession(choose(pool, t.n, "new").map(q=>q.id), { title:"Điền từ", task:key }); }
+    else if (t.k === "learn") { const s = t.s.find(id => !(S.cp[id] && S.cp[id].passed)) || t.s[0]; go("#/sec/" + s); }
     else if (t.k === "quiz") { let pool = QBANK.filter(q => t.secs ? t.secs.includes(q.s) : t.chs.includes(q.ch)); if (t.tags) pool = pool.filter(q => t.tags.includes(q.tag)); startSession(choose(pool, t.n, "new").map(q=>q.id), { title: taskLabel(t), task:key }); }
     else if (t.k === "calc") { startSession(choose(QBANK.filter(q => t.t.includes(q.tpl)), t.n, "new").map(q=>q.id), { title:"Tính toán", task:key }); }
     else if (t.k === "wrong") { const ids = wrongList(); if (!ids.length) { S.plan[key] = true; save(); toast("Sổ câu sai đang trống, tick luôn nhé"); render(); return; } startSession(shuffle(ids).slice(0,60), { title:"Ôn sổ câu sai", task:key }); }
@@ -3372,6 +3769,16 @@ const ACT = {
   "kho-sec"(el){ startSession(choose(QBANK.filter(q=>q.kho&&q.s===el.dataset.s), 15, "new").map(q=>q.id), { title:"Soi chữ mục " + el.dataset.s }); },
   "kho-ch"(el){ startSession(choose(QBANK.filter(q=>q.kho&&q.ch===+el.dataset.ch&&q.tag===el.dataset.t), 25, "new").map(q=>q.id), { title:(el.dataset.t==="soi chữ"?"Soi từng chữ":"Ai với ai")+" · Chương "+el.dataset.ch }); },
   "kho-all"(el){ startSession(choose(QBANK.filter(q=>q.kho&&q.tag===el.dataset.t), 30, "new").map(q=>q.id), { title:el.dataset.t==="soi chữ"?"Soi từng chữ":"Ai với ai" }); },
+  "gap-check"(){ if (!SES) return; const id = SES.ids[SES.i], q = QMAP[id]; if (!q.gap || SES.gres[id]) return;
+    const vals = [...document.querySelectorAll(".gapin")].sort((a,b)=>a.dataset.b-b.dataset.b).map(i => i.value.trim());
+    const g = gapGrade(q, vals); SES.gres[id] = g; SES.ans[id] = g.ok ? 0 : -1; SES.prev[id] = S.ans[id] ? JSON.parse(JSON.stringify(S.ans[id])) : null;
+    record(id, g.ok); save(true); scheduleSync(); render(); },
+  "gap-hint"(){ if (!SES) return; const id = SES.ids[SES.i]; const vals = [...document.querySelectorAll(".gapin")].map(i => i.value); SES.hint[id] = true; render(); document.querySelectorAll(".gapin").forEach((el,k) => el.value = vals[k] || ""); const f = document.querySelector(".gapin"); if (f) f.focus(); },
+  "gap-override"(){ if (!SES) return; const id = SES.ids[SES.i]; const g = SES.gres[id]; if (!g || g.ok) return; g.ok = true; g.res.forEach(r => { r.ok = true; r.trap = null; }); SES.ans[id] = 0; if (SES.prev[id]) S.ans[id] = SES.prev[id]; else delete S.ans[id]; record(id, true); save(true); scheduleSync(); render(); },
+  "gap-all"(el){ const k = el.dataset.k; const chs = el.dataset.ch ? el.dataset.ch.split(",").map(Number) : null; const pool = QBANK.filter(q => q.gap && (k === "any" || (k === "d" ? q.gk === "d" : q.gk !== "d")) && (!chs || chs.includes(q.ch))); startSession(choose(pool, k === "la" ? 15 : 20, "new").map(q=>q.id), { title: k === "la" ? "Liệt kê đủ ý" : "Điền từ" + (chs ? " · Ch" + chs.join(", ") : "") }); },
+  "gap-sec"(el){ startSession(choose(QBANK.filter(q=>q.gap&&q.s===el.dataset.s), 15, "new").map(q=>q.id), { title:"Điền từ mục " + el.dataset.s }); },
+  "srs-go"(){ const ids = dueList(); if (!ids.length) { toast("Không có câu đến hạn"); return; } startSession(ids.slice(0,50), { title:"Ôn câu đến hạn" }); },
+  "srs-new"(el){ const learned = SEC_ORDER.filter(id => S.cp[id] && S.cp[id].passed); const base = QBANK.filter(q => !S.ans[q.id] && (!learned.length || learned.includes(q.s))); const pool = base.length >= 10 ? base : QBANK.filter(q => !S.ans[q.id]); startSession(shuffle(pool).slice(0, +el.dataset.n).map(q=>q.id), { title:"Câu mới hôm nay" }); },
   "kho-hide"(){ KHO_HIDE = !KHO_HIDE; render(); },
   "trap567"(){ startSession(choose(QBANK.filter(q=>q.ch>=5 && (q.tag==="bẫy"||q.tag==="so sánh")), 30, "new").map(q=>q.id), { title:"Bẫy liên chương 5 - 6 - 7" }); },
   "ans"(el){ if (!SES) return; const id = SES.ids[SES.i]; const o = +el.dataset.o;
@@ -3408,7 +3815,11 @@ const ACT = {
 document.addEventListener("click", e => { const el = e.target.closest("[data-act]"); if (!el) return; const f = ACT[el.dataset.act]; if (f) { e.preventDefault(); f(el, e); } });
 document.addEventListener("change", e => { if (e.target.id === "importFile") { const f = e.target.files[0]; if (!f) return; f.text().then(t => { const d = JSON.parse(t); S = merge(S, d); save(); toast("Đã nhập và gộp tiến độ"); render(); }).catch(() => toast("File không hợp lệ")); } });
 document.addEventListener("keydown", e => {
+  if (ROUTE[0] === "quiz" && SES && document.activeElement.classList && document.activeElement.classList.contains("gapin") && e.key === "Enter") {
+    e.preventDefault(); const ins = [...document.querySelectorAll(".gapin")]; const k = ins.indexOf(document.activeElement);
+    if (k < ins.length - 1 && !ins[k+1].value) { ins[k+1].focus(); return; } ACT["gap-check"](); return; }
   if (ROUTE[0] !== "quiz" || !SES || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
+  const cq = QMAP[SES.ids[SES.i]]; if (cq && cq.gap) { if (e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); if (SES.gres[cq.id] || SES.mode === "exam") ACT.next(); else ACT["gap-check"](); } else if (e.key === "ArrowLeft") ACT.prev(); return; }
   const k = e.key.toLowerCase(); const map = { "1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3 };
   if (k in map) { const b = document.querySelectorAll(".opt")[map[k]]; if (b) b.click(); }
   else if (k === "enter" || k === "arrowright") { ACT.next(); } else if (k === "arrowleft") ACT.prev();
@@ -3523,7 +3934,7 @@ $("#chatInput").addEventListener("keydown", e => { if (e.key === "Enter" && !e.s
 /* ========== BOOT ========== */
 render();
 if (CFG.gh.token) syncNow(); else setSync("Chưa cấu hình đồng bộ", "");
-window.KTCT = { QBANK, S: () => S, TOTAL };
+window.KTCT = { QBANK, QMAP, S: () => S, TOTAL, gapGrade, simScore, normA, dueList, boxStats, PLAN, record };
 })();
 
 </script>
