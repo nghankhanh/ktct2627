@@ -343,6 +343,16 @@ a.syncchip{display:block;text-decoration:none}
 .synccall{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;background:#F4FBFF}.synccall p{margin:2px 0 0}
 .grid+.synccall{margin-top:16px}
 
+/* Làm theo chương */
+.cbsum{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:10px 0 4px}.cbsum b{font-size:32px;font-weight:400;line-height:1.1}
+.cblist{margin-top:16px;border-top:1.5px solid var(--line2)}.cbch{border-bottom:1.5px solid var(--line2)}.cbch:last-child{border-bottom:0}
+.cbrow{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) auto;gap:6px 18px;align-items:center;padding:12px 0}
+.cbn b,.cbn small{display:block}.cbn small{text-wrap:balance}.cbp small{display:block;margin-top:5px;white-space:nowrap}
+.cbb{display:flex;gap:8px;justify-content:flex-end;min-width:310px}.cbb .btn{white-space:nowrap}
+.cbsecs{background:#FBF8FC;border-radius:14px;padding:2px 14px;margin:0 0 14px}.cbsecs .cbrow+.cbrow{border-top:1px solid var(--line2)}
+.cbsecs .cbb{min-width:0}
+@media (max-width:980px){.cbrow{grid-template-columns:minmax(0,1fr)}.cbb{min-width:0;justify-content:flex-start;flex-wrap:wrap}}
+
 </style>
 <script>window.QB=[];window.Q=function(s,lv,tag,q,o,a,e){QB.push({s:s,lv:lv,tag:tag,q:q,o:o,a:a,e:e});};window.KHO={};window.KD=function(s,t,d,nk){(KHO[s]=KHO[s]||{d:[],l:[]}).d.push({t:t,d:d,nk:!!nk});};window.KL=function(s,n,it,fk,ord){(KHO[s]=KHO[s]||{d:[],l:[]}).l.push({n:n,it:it,fk:fk||[],ord:!!ord});};</script>
 </head>
@@ -4833,15 +4843,34 @@ function khoPage(h){
 }
 khoPage.after = () => { document.querySelectorAll(".hide-ans mark.k, .hide-ans .kl li").forEach(el => el.addEventListener("click", () => el.classList.toggle("show"))); };
 /* ---------- PRACTICE ---------- */
-let PF = { chs:[1,2,3,4,5,6,7], lv:[1,2,3,4], tags:[], n:20, mode:"new" };
+let PF = { chs:[1,2,3,4,5,6,7], lv:[1,2,3,4], tags:[], n:20, mode:"new", ord:"ch" };
+/* ---- Làm theo chương: đếm câu đã làm, chỉ lấy câu chưa làm bao giờ ---- */
+const CH_SRC = [["all","Tất cả"],["tn","Trắc nghiệm"],["de","15 đề 2026"],["600","Bộ 600 câu"],["gap","Điền từ"],["calc","Tính toán"]];
+let CHF = { src:"all", n:20, open:null };
+const inSrc = (q, s) => s === "tn" ? !q.gap && !q.mt && !q.tpl : s === "de" ? !!q.de : s === "600" ? q.tag === "đề 600" : s === "gap" ? !!q.gap : s === "calc" ? !!q.tpl : true;
+const QPOS = new Map(QBANK.map((q,i) => [q.id, SEC_ORDER.indexOf(q.s)*1e6 + q.lv*1e5 + i]));
+const byChapter = qs => qs.slice().sort((x,y) => QPOS.get(x.id) - QPOS.get(y.id));
+const doneOf = qs => qs.reduce((n,q) => n + (S.ans[q.id] ? 1 : 0), 0);
+const newPool = (ch, sec, src) => byChapter(QBANK.filter(q => q.ch === ch && (!sec || q.s === sec) && inSrc(q, src) && !S.ans[q.id]));
+function startNew(nx){ const ids = newPool(nx.ch, nx.s, nx.src).slice(0, nx.n).map(q => q.id); if (!ids.length) { toast("Đã làm hết câu ở phần này"); return; } const src = CH_SRC.find(x => x[0] === nx.src); startSession(ids, { title:"Câu chưa làm · " + (nx.s ? "Mục " + nx.s : "Chương " + nx.ch) + (nx.src === "all" ? "" : " · " + src[1]), nx }); }
+function chapterCard(){
+  const all = QBANK.filter(q => inSrc(q, CHF.src)), dAll = doneOf(all);
+  const row = (qs, name, attrs, extra) => { const d = doneOf(qs), left = qs.length - d; return `<div class="cbrow"><div class="cbn">${name}</div><div class="cbp"><div class="progress"><span style="width:${pctf(d,qs.length)}%"></span></div><small><b>${d}/${qs.length}</b> đã làm · còn ${left} câu</small></div><div class="cbb"><button class="btn sm ${left?"pink":""}" data-act="ch-new" ${attrs} ${left?"":"disabled"}>${left?`Làm ${Math.min(CHF.n,left)} câu chưa làm`:qs.length?"Đã làm hết":"Không có câu"}</button>${extra||""}</div></div>`; };
+  return `<section class="card" id="theochuong"><h2>Luyện tập theo chương</h2><p class="muted">Chỉ lấy câu bạn chưa làm bao giờ, xếp lần lượt theo mục trong chương.</p>
+  <div class="cbsum"><b class="serif">${dAll}/${all.length}</b><small>câu đã làm · còn ${all.length-dAll} câu chưa làm</small></div>
+  <div class="fl">Nguồn câu</div><div class="filter">${CH_SRC.map(([k,l])=>`<button class="chip ${CHF.src===k?"on":""}" data-act="chf" data-k="src" data-v="${k}">${l}</button>`).join("")}</div>
+  <div class="fl">Số câu mỗi lượt</div><div class="filter">${[10,20,30,50].map(n=>`<button class="chip ${CHF.n===n?"on":""}" data-act="chf" data-k="n" data-v="${n}">${n}</button>`).join("")}</div>
+  <div class="cblist">${THEORY.map(c => { const qs = all.filter(q => q.ch === c.ch), op = CHF.open === c.ch; return `<div class="cbch">${row(qs, `<b>Chương ${c.ch}</b><small>${esc(c.short)}</small>`, `data-ch="${c.ch}"`, `<button class="btn sm ghost" data-act="chf" data-k="open" data-v="${c.ch}" aria-expanded="${op}">${op?"Thu gọn":"Xem từng mục"}</button>`)}${op?`<div class="cbsecs">${c.sections.map(s => row(qs.filter(q => q.s === s.id), `<b>${s.id}</b><small>${esc(s.t||s.title||"")}</small>`, `data-ch="${c.ch}" data-s="${s.id}"`)).join("")}</div>`:""}</div>`; }).join("")}</div></section>`;
+}
 let SES = null;
 function practice(){
   const pool = filterPool();
-  return `<section class="card"><h2>Luyện tập</h2><p class="muted">${TOTAL} câu · ${QBANK.filter(q=>!q.tpl&&!q.gap&&!q.mt).length} trắc nghiệm lý thuyết + ${QBANK.filter(q=>q.gap).length} điền từ + ${QBANK.filter(q=>q.mt).length} câu nối + ${QBANK.filter(q=>q.tpl).length} tính toán</p>
+  return `${chapterCard()}<section class="card" style="margin-top:16px"><h3>Tự chọn bộ câu</h3><p class="muted">${TOTAL} câu · ${QBANK.filter(q=>!q.tpl&&!q.gap&&!q.mt).length} trắc nghiệm lý thuyết + ${QBANK.filter(q=>q.gap).length} điền từ + ${QBANK.filter(q=>q.mt).length} câu nối + ${QBANK.filter(q=>q.tpl).length} tính toán</p>
   <div class="fl">Chương</div><div class="filter">${[1,2,3,4,5,6,7].map(c=>`<button class="chip ${PF.chs.includes(c)?"on":""}" data-act="pf" data-k="chs" data-v="${c}">Ch${c}${c>=5?" ★":""}</button>`).join("")}</div>
   <div class="fl">Mức độ</div><div class="filter">${[1,2,3,4].map(l=>`<button class="chip ${PF.lv.includes(l)?"on":""}" data-act="pf" data-k="lv" data-v="${l}">${LV[l]}</button>`).join("")}</div>
   <div class="fl">Loại câu (bỏ trống = tất cả)</div><div class="filter">${TAGS.map(t=>`<button class="chip ${PF.tags.includes(t)?"on":""}" data-act="pf" data-k="tags" data-v="${t}">${t==="bẫy"?"bẫy (đọc kiểu gì cũng đúng)":t==="chính sách"?"chính sách: nên làm gì":t==="VN"?"thị trường VN":t==="đề 600"?"bộ 600 câu (đề cũ)":t==="đề 2026"?"15 đề ôn tập 2026":t==="soi chữ"?"soi từng chữ":t==="ai với ai"?"ai với ai (thuộc nhóm nào)":t==="nối"?"nối cặp":t}</button>`).join("")}</div>
-  <div class="fl">Cách chọn câu</div><div class="filter">${[["new","Ưu tiên câu chưa làm"],["rand","Ngẫu nhiên"],["weak","Ưu tiên câu hay sai"]].map(([k,l])=>`<button class="chip ${PF.mode===k?"on":""}" data-act="pf1" data-k="mode" data-v="${k}">${l}</button>`).join("")}</div>
+  <div class="fl">Cách chọn câu</div><div class="filter">${[["only","Chỉ câu chưa làm bao giờ"],["new","Ưu tiên câu chưa làm"],["rand","Ngẫu nhiên"],["weak","Ưu tiên câu hay sai"]].map(([k,l])=>`<button class="chip ${PF.mode===k?"on":""}" data-act="pf1" data-k="mode" data-v="${k}">${l}</button>`).join("")}</div>
+  <div class="fl">Thứ tự</div><div class="filter">${[["ch","Xếp theo chương"],["mix","Trộn các chương"]].map(([k,l])=>`<button class="chip ${PF.ord===k?"on":""}" data-act="pf1" data-k="ord" data-v="${k}">${l}</button>`).join("")}</div>
   <div class="fl">Số câu</div><div class="filter">${[10,20,30,40,60].map(n=>`<button class="chip ${PF.n===n?"on":""}" data-act="pf1" data-k="n" data-v="${n}">${n}</button>`).join("")}</div>
   <div class="row" style="margin-top:18px"><button class="btn pink" data-act="start" ${pool.length?"":"disabled"}>Bắt đầu (${Math.min(PF.n,pool.length)}/${pool.length} câu phù hợp)</button></div></section>
   <section class="card" id="de26" style="margin-top:16px"><div class="row between"><h3 style="margin:0">15 đề ôn tập 2026</h3><div class="row"><button class="chip ${DE26_EXAM?"on":""}" data-act="de26-mode" data-v="1">Thi thử 36 phút</button><button class="chip ${DE26_EXAM?"":"on"}" data-act="de26-mode" data-v="0">Làm tới đâu xem giải thích tới đó</button></div></div>
@@ -4859,7 +4888,7 @@ function practice(){
   ${S.mocks.length?`<section class="card"><h3>Lịch sử đề thử</h3>${S.mocks.slice(-8).reverse().map(m=>`<div class="wq row between"><span>${new Date(m.t).toLocaleString("vi-VN")}${m.de?" · Đề 2026 số "+m.de:""}</span><b>${m.r}/${m.n} (${pctf(m.r,m.n)}%)</b></div>`).join("")}</section>`:""}`;
 }
 function filterPool(){
-  return QBANK.filter(q => PF.chs.includes(q.ch) && PF.lv.includes(q.lv) && (!PF.tags.length || PF.tags.includes(q.tag)));
+  return QBANK.filter(q => PF.chs.includes(q.ch) && PF.lv.includes(q.lv) && (!PF.tags.length || PF.tags.includes(q.tag)) && (PF.mode !== "only" || !S.ans[q.id]));
 }
 function choose(pool, n, mode){
   if (mode === "new") { const a = shuffle(pool.filter(q=>!S.ans[q.id])), b = shuffle(pool.filter(q=>S.ans[q.id])).sort((x,y)=>(S.ans[y.id].w-S.ans[y.id].st)-(S.ans[x.id].w-S.ans[x.id].st)); return a.concat(b).slice(0,n); }
@@ -4882,7 +4911,7 @@ function quiz(){
   const id = SES.ids[SES.i], q = QMAP[id], ch = SES.ans[id]; const exam = SES.mode === "exam";
   const answered = Object.keys(SES.ans).length;
   const right = SES.ids.filter(x => SES.ans[x] !== undefined && SES.ans[x] === QMAP[x].a).length;
-  return `<div class="row between"><div><b>${esc(SES.title)}</b> <small>· câu ${SES.i+1}/${SES.ids.length}${exam?"":` · đúng ${right}/${answered}`}</small></div>${exam?`<div class="timer" id="timer"></div>`:""}<button class="btn sm ghost" data-act="end">${exam?"Nộp bài":"Kết thúc"}</button></div>
+  return `<div class="row between"><div><b>${esc(SES.title)}</b> <small>· câu ${SES.i+1}/${SES.ids.length}${exam?"":` · đúng ${right}/${answered}`}</small>${exam?"":(() => { const src = SES.nx ? SES.nx.src : "all", qs = QBANK.filter(x => x.ch === q.ch && inSrc(x, src)); return `<br><small class="muted">Chương ${q.ch}${src === "all" ? "" : " · " + CH_SRC.find(x => x[0] === src)[1]}: đã làm ${doneOf(qs)}/${qs.length} câu</small>`; })()}</div>${exam?`<div class="timer" id="timer"></div>`:""}<button class="btn sm ghost" data-act="end">${exam?"Nộp bài":"Kết thúc"}</button></div>
   <div class="progress" style="margin:10px 0 14px"><span style="width:${pctf(answered,SES.ids.length)}%"></span></div>
   <section class="card">
     <div class="qhead"><span class="chip ${CHC[q.ch]}">Ch${q.ch} · ${q.s}</span><span class="chip yel">${LV[q.lv]}</span><span class="chip ${q.tag==="bẫy"?"pink":q.tag==="tính toán"?"blue":""}">${q.tag}</span>${inWrong(id)?'<span class="chip pink">trong sổ sai</span>':""}</div>
@@ -4924,7 +4953,7 @@ function result(){
   const by = {}; ids.forEach(id => { const c = QMAP[id].ch; by[c] = by[c] || {r:0,n:0}; by[c].n++; if (SES.ans[id] === QMAP[id].a) by[c].r++; });
   const score10 = Math.round(right.length/ids.length*100)/10;
   return `${lsResult()}<section class="card hero"><div class="row"><span class="chip pink">${esc(SES.title)}</span></div><div class="row" style="align-items:flex-end;gap:16px;margin-top:10px"><div class="result">${right.length}/${ids.length}</div><div><b>${pctf(right.length,ids.length)}%</b> · quy đổi ${score10}/10<br><small>${score10>=8.5?"Mức A, giữ phong độ.":score10>=7?"Gần A rồi, quét sổ câu sai là lên.":"Cần ôn lại lý thuyết các mục sai nhiều."}</small></div></div>
-  <div class="row" style="margin-top:14px">${wrong.length?`<button class="btn pink" data-act="redo-wrong">Làm lại ${wrong.length} câu sai</button>`:""}<a class="btn" href="#/practice">Phiên mới</a><a class="btn yel" href="#/wrong">Sổ câu sai</a></div>
+  <div class="row" style="margin-top:14px">${SES.nx && newPool(SES.nx.ch, SES.nx.s, SES.nx.src).length?`<button class="btn blue" data-act="ch-more">Làm tiếp câu chưa làm (còn ${newPool(SES.nx.ch, SES.nx.s, SES.nx.src).length})</button>`:""}${wrong.length?`<button class="btn pink" data-act="redo-wrong">Làm lại ${wrong.length} câu sai</button>`:""}<a class="btn" href="#/practice">Phiên mới</a><a class="btn yel" href="#/wrong">Sổ câu sai</a></div>
   <div style="position:absolute;right:30px;top:24px">${star("#D3EDE0",80,10)}</div></section>
   <section class="card"><h3>Theo chương</h3>${Object.keys(by).sort().map(c=>`<div class="chrow"><b>Chương ${c}</b><div class="bar m"><span style="width:${pctf(by[c].r,by[c].n)}%"></span></div><small>${by[c].r}/${by[c].n}</small></div>`).join("")}</section>
   ${wrong.length||skip.length?`<section class="card"><h3>Câu cần xem lại</h3>${wrong.concat(skip).map(id=>{ const q=QMAP[id]; const ch=SES.ans[id]; return `<div class="wq"><div class="row"><span class="chip">${q.s}</span><span class="chip">${q.tag}</span>${ch===undefined?'<span class="chip yel">bỏ trống</span>':""}</div><div class="kwq" style="margin:6px 0">${q.gap?esc(q.q):wStatic(q.q,kwSaved(id)&&kwSaved(id).q)}</div>${ch!==undefined?`<div class="muted">${q.mt||q.gap?q.mt?"Nối nhầm "+((SES.mt&&SES.mt[id]||{miss:[]}).miss.length)+" lần":"Bạn điền: "+esc(SES.gres[id]?SES.gres[id].res.map(r=>r.typed||"(trống)").join(" | "):""):"Bạn chọn: "+esc(q.o[ch])}</div>`:""}<div>Đúng: <b>${esc(q.o[q.a])}</b></div><div class="muted">${esc(q.e)}</div>${ch!==undefined?whyChips(id):""}${q.steps?`<ol class="steps">${q.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:""}<button class="btn sm pink" style="margin-top:6px" data-act="ask-q" data-id="${id}" data-c="${ch===undefined?-1:ch}">Hỏi AI</button></div>`; }).join("")}</section>`:""}`;
@@ -5046,7 +5075,10 @@ const ACT = {
   "quiz-sec"(el){ startSession(choose(QBANK.filter(q=>q.s===el.dataset.s && !q.tpl), 10, "new").map(q=>q.id), { title:"Mục " + el.dataset.s }); },
   "pf"(el){ const k = el.dataset.k, v = k === "tags" ? el.dataset.v : +el.dataset.v; const a = PF[k]; const i = a.indexOf(v); if (i >= 0) a.splice(i,1); else a.push(v); if (k!=="tags" && !a.length) a.push(v); render(); },
   "pf1"(el){ PF[el.dataset.k] = el.dataset.k === "n" ? +el.dataset.v : el.dataset.v; render(); },
-  "start"(){ startSession(choose(filterPool(), PF.n, PF.mode).map(q=>q.id), { title:"Luyện tập" }); },
+  "start"(){ const qs = choose(filterPool(), PF.n, PF.mode); startSession((PF.ord === "ch" ? byChapter(qs) : shuffle(qs)).map(q=>q.id), { title:"Luyện tập" }); },
+  "ch-new"(el){ startNew({ ch:+el.dataset.ch, s:el.dataset.s||null, src:CHF.src, n:CHF.n }); },
+  "ch-more"(){ if (SES && SES.nx) startNew(SES.nx); },
+  "chf"(el){ const k = el.dataset.k, v = el.dataset.v; if (k === "open") CHF.open = CHF.open === +v ? null : +v; else CHF[k] = k === "n" ? +v : v; const y = window.scrollY; render(); window.scrollTo(0, y); },
   "mock"(el){ startSession(mockIds(+el.dataset.n), { title:`Đề thử ${el.dataset.n} câu`, mode:"exam", min:+el.dataset.m }); },
   "de26"(el){ const d = +el.dataset.d; startSession(DE26[d].slice(), Object.assign({ title:"Đề 2026 số " + d }, DE26_EXAM ? { mode:"exam", min:36, de:d } : {})); },
   "de26-mode"(el){ DE26_EXAM = el.dataset.v === "1"; const y = window.scrollY; render(); window.scrollTo(0, y); },
