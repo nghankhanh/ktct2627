@@ -429,6 +429,7 @@ main:has(.qbar){padding-top:38px;padding-bottom:22px}.qz{display:flex;flex-direc
 @media(max-width:980px){main:has(.qbar){padding-top:22px;padding-bottom:88px}.qz{min-height:calc(100dvh - 110px)}.qbar{bottom:98px;padding:6px}.qbar small{display:none}.qbar [data-act=next]{flex:1}body:has(.qbar) .chatfab{bottom:156px}body:has(.qbar) .toast{bottom:156px}}
 .toast{opacity:0}.toast.on{opacity:1}
 .ttband{margin:-1px 0 12px;padding:9px 14px;background:var(--yel);border:1.5px solid var(--ink)}.ttnho{margin:10px 0;padding:14px 16px;background:#FDFCEB;border:1.5px solid var(--ink)}.ttnho>b{display:block;margin-bottom:4px}.ttnho p{margin:0;line-height:1.7}.ttnho .ttk{margin-top:10px;padding-top:10px;border-top:1.5px solid var(--line2)}.ttnho .ttk b{display:block}.ttcard{border:1.5px solid var(--ink)}
+.bli.xli span{text-wrap:balance}@media(max-width:980px){.nav a{position:relative}.nav a .badge{top:2px;right:4px;transform:none}}
 
 </style>
 <script>window.QB=[];window.GTY=[];window.Y=function(s,g,p,t,x,vn,qs){GTY.push({s:s,g:g,p:p,t:t,x:x,vn:!!vn,qs:qs});};window.Q=function(s,lv,tag,q,o,a,e){QB.push({s:s,lv:lv,tag:tag,q:q,o:o,a:a,e:e});};window.BOQ=[];window.BOP=[];window.BGT=[];window.BO=function(id,s,un,bk,lv,tag,q,o,a,e){BOQ.push({id:id,s:s,un:un,bk:bk,lv:lv,tag:tag,q:q,o:o,a:a,e:e,bo:1});};window.B6=function(){BO.apply(null,arguments);var q=BOQ[BOQ.length-1];q.bo=0;q.d6=1;};window.BT=function(){BO.apply(null,arguments);var q=BOQ[BOQ.length-1];q.bo=0;q.tt=1;};window.BOT=function(un,m,t){BOP.push({un:un,m:m,t:t});};window.BG=function(t){BGT.push(t);};window.KHO={};window.KD=function(s,t,d,nk){(KHO[s]=KHO[s]||{d:[],l:[]}).d.push({t:t,d:d,nk:!!nk});};window.KL=function(s,n,it,fk,ord){(KHO[s]=KHO[s]||{d:[],l:[]}).l.push({n:n,it:it,fk:fk||[],ord:!!ord});};</script>
@@ -7010,7 +7011,7 @@ function xemPick(v, n){
   for (let g = 0; s.size < n && g < 40; g++) C.forEach(c => { const k = c.w < .6 ? 2 : 1; for (let j = 0; j < k && s.size < n && c.p.length; j++) s.add(c.p.shift()); });
   return shuffle([...s]);
 }
-const xemDone = v => !!xemS(v.id).q;
+const xemDone = v => { if (xemS(v.id).q) return true; const Q = xemQs(v); return Q.length > 0 && Q.filter(q => S.ans[q.id]).length >= Q.length * .8; }; /* làm câu ở trang nào cũng tính */
 const xemHref = v => "#/nd/" + v.id;
 const xemNext = () => { const v = VMAP[SES.vid], x = VID[v.i + 1]; return `<a class="btn pink" href="${xemHref(v)}">Quay lại nội dung</a>${x ? `<a class="btn" href="${xemHref(x)}">Nội dung tiếp theo</a>` : ""}`; };
 const trg = a => { a = a.filter(Number.isFinite); return a.length ? `tr. ${Math.min(...a)}${Math.max(...a) > Math.min(...a) ? "-" + Math.max(...a) : ""}` : ""; };
@@ -7046,7 +7047,7 @@ window.addEventListener("pagehide", () => { if (xemTm) save(true); });
 const ndToday = () => { const x = new Date(); return x < new Date(2027, 0, 1) ? 1 : x >= new Date(2027, 0, 5) ? 5 : x.getDate(); };
 const ndDue = () => VID.filter(v => !xemDone(v) && v.d <= ndToday());
 const ndNext = () => VID.find(v => !xemDone(v));
-const ndRow = v => { const n = xemS(v.id), z = xemTot(v), Q = xemQs(v), d = Q.filter(q => S.ans[q.id]).length; return `<a class="bli xli" href="${xemHref(v)}"><b>${v.i + 1}</b><span>${esc(v.t)}</span><small class="${n.q ? "ok" : ""}">${z.k ? `note ${Math.round(z.h / z.t * 100)}%` : Object.values(n.a).some(x => x.trim()) ? "đang viết" : n.q ? "xong quiz" : "chưa học"} · ${d}/${Q.length} câu</small></a>`; };
+const ndRow = v => { const n = xemS(v.id), z = xemTot(v), Q = xemQs(v), d = Q.filter(q => S.ans[q.id]).length; return `<a class="bli xli" href="${xemHref(v)}"><b>${v.i + 1}</b><span>${esc(v.t)}</span><small class="${xemDone(v) ? "ok" : ""}">${xemDone(v) ? "đã học" : d ? "đang làm" : z.k || Object.values(n.a).some(x => x.trim()) ? "đang viết note" : "chưa học"} · ${d}/${Q.length} câu${d ? ` · đúng ${Q.filter(q => S.ans[q.id] && S.ans[q.id].st !== 0).length}` : ""}${z.k ? ` · note ${Math.round(z.h / z.t * 100)}%` : ""}</small></a>`; };
 function ndTodayCard(){
   const D = ndDue(), k = ndToday(), nx = ndNext();
   if (k === 5) return `<section class="card"><h3>Sáng 5/1, trước giờ thi</h3><p>Ôn sổ câu sai và trọng tâm, không học thêm bài mới.</p><div class="row"><a class="btn pink" href="#/wrong">Ôn câu sai</a><a class="btn" href="#/tt">Xem trọng tâm</a></div></section>`;
