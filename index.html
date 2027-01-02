@@ -430,6 +430,9 @@ main:has(.qbar){padding-top:38px;padding-bottom:22px}.qz{display:flex;flex-direc
 .toast{opacity:0}.toast.on{opacity:1}
 .ttband{margin:-1px 0 12px;padding:9px 14px;background:var(--yel);border:1.5px solid var(--ink)}.ttnho{margin:10px 0;padding:14px 16px;background:#FDFCEB;border:1.5px solid var(--ink)}.ttnho>b{display:block;margin-bottom:4px}.ttnho p{margin:0;line-height:1.7}.ttnho .ttk{margin-top:10px;padding-top:10px;border-top:1.5px solid var(--line2)}.ttnho .ttk b{display:block}.ttcard{border:1.5px solid var(--ink)}
 .bli.xli span{text-wrap:balance}@media(max-width:980px){.nav a{position:relative}.nav a .badge{top:2px;right:4px;transform:none}}
+.w.cu{background:#CDEBFA;box-shadow:0 0 0 2px #CDEBFA}.w.cu.hl{background:var(--yel);box-shadow:none}
+.pb{margin:10px 0;padding:14px 16px;background:#F2FAFE;border:1.5px solid var(--ink)}.pb>b,.pb>small{display:block}.pbr{margin-top:10px;padding:8px 12px;border-left:4px solid var(--line2)}.pbr span,.pbr strong,.pbr em{display:block;font-style:normal}.pbr strong{font-weight:500}.pbr em{font-size:13px;color:var(--ink2)}.pbr.on{background:var(--yel);border-color:var(--ink)}.pbr.on em{color:var(--ink)}
+.che{padding:22px 18px;border:1.5px dashed var(--ink);text-align:center}.che p{margin:0 0 12px}
 
 </style>
 <script>window.QB=[];window.GTY=[];window.Y=function(s,g,p,t,x,vn,qs){GTY.push({s:s,g:g,p:p,t:t,x:x,vn:!!vn,qs:qs});};window.Q=function(s,lv,tag,q,o,a,e){QB.push({s:s,lv:lv,tag:tag,q:q,o:o,a:a,e:e});};window.BOQ=[];window.BOP=[];window.BGT=[];window.BO=function(id,s,un,bk,lv,tag,q,o,a,e){BOQ.push({id:id,s:s,un:un,bk:bk,lv:lv,tag:tag,q:q,o:o,a:a,e:e,bo:1});};window.B6=function(){BO.apply(null,arguments);var q=BOQ[BOQ.length-1];q.bo=0;q.d6=1;};window.BT=function(){BO.apply(null,arguments);var q=BOQ[BOQ.length-1];q.bo=0;q.tt=1;};window.BOT=function(un,m,t){BOP.push({un:un,m:m,t:t});};window.BG=function(t){BGT.push(t);};window.KHO={};window.KD=function(s,t,d,nk){(KHO[s]=KHO[s]||{d:[],l:[]}).d.push({t:t,d:d,nk:!!nk});};window.KL=function(s,n,it,fk,ord){(KHO[s]=KHO[s]||{d:[],l:[]}).l.push({n:n,it:it,fk:fk||[],ord:!!ord});};</script>
@@ -3941,6 +3944,148 @@ TK(114,"1.5",3,3,"trao","Kinh tế chính trị Mác - Lênin kế thừa trực
 
 </script>
 <script>
+/* PHÂN BIỆT: nhìn chữ nào trong đề thì chọn đáp án nào. PB(tiền tố phần, tên nhóm, [[chữ hiện ra, regex tìm trong đề, đáp án, regex tìm trong phương án, vì sao]]) */
+window.PBG = []; window.PB = (un, t, r) => PBG.push({ un, t, r: r.map(x => ({ s:x[0], q:new RegExp(x[1], "iu"), a:x[2], o:new RegExp(x[3], "iu"), e:x[4] })) });
+PB("1.1 6.1","Người lao động hay công cụ lao động",[
+ ["lực lượng sản xuất ... quan trọng nhất","lực lượng sản xuất.*(quan trọng nhất|hàng đầu)|yếu tố quan trọng nhất|nhân tố quan trọng nhất","Người lao động (con người, sức lao động)","người lao động|con người|^sức lao động","Máy không tự chạy. Hỏi cả lực lượng sản xuất thì con người đứng đầu."],
+ ["trong tư liệu sản xuất, tư liệu lao động ... đặc biệt","(tư liệu (sản xuất|lao động)).*(đặc biệt|quan trọng|quyết định)","Công cụ lao động","công cụ lao động","Đề đã thu hẹp vào đồ vật, không còn con người để chọn nữa."],
+ ["trực tiếp quyết định năng suất; đo trình độ sản xuất","năng suất.*(chất lượng|quyết định)|đo (lường )?trình độ|thước đo","Công cụ lao động","công cụ lao động","Cày máy nhanh hơn cày trâu. Nhìn công cụ là biết thời đại nào."],
+ ["bắt đầu từ sự thay đổi","bắt đầu từ sự thay đổi|dựa trên điều gì|sự thay đổi của","Công cụ lao động","công cụ lao động","Hỏi cái gì đổi TRƯỚC thì là công cụ, không hỏi cái gì quan trọng nhất."]]);
+PB("1.1","Đối tượng lao động, tư liệu lao động, tư liệu sản xuất",[
+ ["bị tác động vào, biến đổi","tác động vào|quặng|sợi|gỗ|nguyên liệu","Đối tượng lao động","đối tượng lao động|nguyên liệu","Là thứ BỊ làm."],
+ ["truyền dẫn sự tác động","truyền dẫn|dẫn truyền","Tư liệu lao động","^tư liệu lao động","Là thứ dùng ĐỂ làm."],
+ ["trực tiếp làm biến đổi: cày, cuốc, máy","trực tiếp tác động|cái cày|cái cuốc|máy cày","Công cụ lao động","công cụ lao động","Chạm thẳng vào nguyên liệu."],
+ ["bảo quản, chứa đựng","bảo quản|bình chứa|kho","Hệ thống bình chứa","bình chứa","Chỉ chứa, không làm biến đổi."],
+ ["đường sá, bến bãi, thông tin","đường sá|bến bãi|giao thông|thông tin liên lạc","Kết cấu hạ tầng","hạ tầng","Phục vụ chung cho nhiều nơi sản xuất."],
+ ["gồm đối tượng VÀ tư liệu lao động","bao gồm|bộ phận thứ hai","Tư liệu sản xuất","^tư liệu sản xuất|đối tượng lao động và tư liệu lao động","Gộp mọi đồ vật, chưa có người."]]);
+PB("1.1","Các mặt của quan hệ sản xuất",[
+ ["quyết định các quan hệ khác","quyết định.*(quan hệ|khác)|quan trọng nhất|vai trò quyết định","Quan hệ sở hữu","sở hữu","Ai có đồ thì người đó ra luật chơi."],
+ ["trực tiếp quyết định hiệu quả sử dụng nguồn lực","hiệu quả sử dụng|nguồn lực","Quan hệ tổ chức quản lý","quản lý","Chung một số vốn, quản lý khác thì kết quả khác."],
+ ["trực tiếp quyết định mức độ thực hiện lợi ích","lợi ích","Quan hệ phân phối","phân phối","Chia thế nào thì mỗi người được hưởng thế ấy."]]);
+PB("1.1","Bốn khâu của tái sản xuất",[
+ ["điểm khởi đầu, quyết định","xuất phát|khởi đầu|bắt đầu|quyết định","Sản xuất","^sản xuất|khâu sản xuất","Không làm ra thì không có gì để chia, để đổi, để dùng."],
+ ["chia tỷ lệ, chia kết quả","phân chia|tỷ lệ|chia","Phân phối","phân phối","Chia phần."],
+ ["lấy vật này đổi vật khác","đổi (được|lấy)|cầu nối|trung gian","Trao đổi","trao đổi","Có phần rồi thì đổi lấy thứ mình cần."],
+ ["khâu cuối, mục đích","cuối cùng|kết thúc|mục đích|động lực","Tiêu dùng","tiêu dùng","Dùng hết thì lại phải làm tiếp."]]);
+PB("1.4","Bốn chức năng của môn học",[
+ ["bản chất, quy luật, tri thức","bản chất|quy luật|tri thức|hiểu biết|giải thích","Nhận thức","nhận thức","Để BIẾT."],
+ ["vận dụng, chính sách, cải tạo","vận dụng|chính sách|cải tạo|giải pháp|kinh doanh|hành động","Thực tiễn","thực tiễn","Để LÀM."],
+ ["thế giới quan, niềm tin, lý tưởng","thế giới quan|niềm tin|lý tưởng|lập trường","Tư tưởng","tư tưởng","Để TIN."],
+ ["nền tảng cho các môn khác","môn.*khác|khoa học.*khác|nền tảng|ngành","Phương pháp luận","phương pháp luận","Làm NỀN cho môn khác."]]);
+PB("1.3","Phương pháp nghiên cứu",[
+ ["gạt bỏ cái ngẫu nhiên, tách cái bản chất; đặc trưng nhất","gạt|ngẫu nhiên|đặc trưng|quan trọng nhất|tách","Trừu tượng hóa khoa học","trừu tượng","Bỏ cái phụ trong đầu, giữ cái chính."],
+ ["theo tiến trình, thời gian","lịch sử|tiến trình|thời gian","Logic kết hợp với lịch sử","l[oô]gic","Có chữ thời gian, quá trình."]]);
+PB("1.5","Các trường phái",[
+ ["lưu thông, thương mại, ngoại thương, vàng bạc; đầu tiên","thương mại|lưu thông|ngoại thương|vàng|đầu tiên|1615","Trọng thương","trọng thương|montchr","Của cải do buôn bán."],
+ ["nông nghiệp, ruộng đất","nông nghiệp|ruộng","Trọng nông","trọng nông|quesnay","Của cải do đất."],
+ ["lao động tạo giá trị; Mác kế thừa trực tiếp","giá trị lao động|kế thừa|bàn tay vô hình","Cổ điển Anh","cổ điển|ricardo|smith|petty","Chuyển sang nghiên cứu sản xuất."],
+ ["nhà nước can thiệp, tổng cầu","can thiệp|tổng cầu","Keynes","keynes","Khủng hoảng thì nhà nước ra tay."]]);
+PB("2.1","Hai điều kiện của sản xuất hàng hóa",[
+ ["cơ sở, tiền đề, chuyên môn hóa; điều kiện CẦN","chuyên môn|cơ sở|tiền đề|điều kiện cần|nghề","Phân công lao động xã hội","phân công","Mỗi người làm một thứ nên CẦN của nhau."],
+ ["độc lập, của ai người nấy giữ; điều kiện ĐỦ","độc lập|sở hữu|điều kiện đủ|tách biệt|phải mua","Sự tách biệt về kinh tế (tính tư nhân)","tách biệt|tư nhân|sở hữu","Của riêng nên PHẢI mua bán mới lấy được."]]);
+PB("2.2 2.7","Lao động cụ thể hay lao động trừu tượng",[
+ ["giá trị SỬ DỤNG, nghề nghiệp, vĩnh viễn","giá trị sử dụng|nghề|hình thức cụ thể|vĩnh viễn|bảo tồn|chuyển giá trị","Lao động cụ thể","lao động cụ thể","Nhìn vào làm NGHỀ GÌ."],
+ ["GIÁ TRỊ, hao phí nói chung, lịch sử","tạo ra giá trị|hao phí|giá trị (của |hàng )|giá trị mới|không kể hình thức|so sánh","Lao động trừu tượng","lao động trừu tượng","Nhìn vào tốn BAO NHIÊU sức."]]);
+PB("2.2 2.7","Giá trị sử dụng, giá trị, giá trị trao đổi",[
+ ["công dụng, thỏa mãn nhu cầu, người MUA quan tâm","công dụng|nhu cầu|người mua|người tiêu dùng|tính có ích","Giá trị sử dụng","giá trị sử dụng","Dùng để làm gì."],
+ ["tỷ lệ trao đổi, hình thức biểu hiện","tỷ lệ|hình thức biểu hiện","Giá trị trao đổi","giá trị trao đổi","1 áo đổi 10 kg gạo."],
+ ["lao động kết tinh, cơ sở của trao đổi","kết tinh|cơ sở|hao phí","Giá trị","^giá trị( của hàng hóa| hàng hóa)?$|lao động (xã hội|trừu tượng)","Cái bên trong làm chúng đổi được cho nhau."]]);
+PB("2.2","Năng suất hay cường độ lao động",[
+ ["số sản phẩm trên 1 đơn vị thời gian; giá trị 1 sản phẩm GIẢM","năng suất","Năng suất: tổng giá trị không đổi, giá trị 1 sản phẩm giảm","giảm|không (đổi|thay đổi)|năng suất","Làm GIỎI hơn, không mệt hơn."],
+ ["mức khẩn trương, nặng nhọc; giá trị 1 sản phẩm KHÔNG ĐỔI","cường độ|khẩn trương|nặng nhọc|căng thẳng","Cường độ: tổng giá trị tăng, giá trị 1 sản phẩm không đổi","tăng|không (đổi|thay đổi)|cường độ","Làm CĂNG hơn, mệt hơn."]]);
+PB("2.3 2.4","Năm chức năng của tiền",[
+ ["niêm yết, ghi giá, đo lường; không cần tiền mặt","niêm yết|ghi giá|đo lường|biểu hiện giá trị|bảng giá","Thước đo giá trị","thước đo","Mới NÓI giá, chưa đưa tiền."],
+ ["tiền trao cháo múc; cần tiền mặt","môi giới|trung gian|trả ngay|tiền mặt|H ?- ?T ?- ?H","Phương tiện lưu thông","lưu thông","Đưa tiền, lấy hàng NGAY."],
+ ["rút khỏi lưu thông; tiền đủ giá trị, vàng","rút|cất|đủ giá trị|tích lũy của cải","Phương tiện cất trữ","cất trữ","Để dành."],
+ ["trả nợ, nộp thuế, mua chịu","nợ|thuế|chịu|trả góp|lương","Phương tiện thanh toán","thanh toán","Lấy hàng TRƯỚC, đưa tiền SAU."],
+ ["ra khỏi biên giới","quốc gia|quốc tế|biên giới|nước ngoài","Tiền tệ thế giới","thế giới","Vượt biên giới."]]);
+PB("2.2 2.4 2.7","Các quy luật kinh tế",[
+ ["hao phí lao động XÃ HỘI cần thiết; cơ bản nhất","hao phí|xã hội cần thiết|cơ bản nhất|phân hóa|kích thích cải tiến","Quy luật giá trị","quy luật giá trị","Nói đến hao phí lao động."],
+ ["bên bán, bên mua, khan hiếm","cung (và |cầu|- |– )|nguồn cung|khan hiếm|dư thừa|bên (mua|bán)","Quy luật cung cầu","cung","Nói đến nhiều hay ít hàng."],
+ ["lượng tiền, lạm phát","lượng tiền|lạm phát|in tiền","Quy luật lưu thông tiền tệ","lưu thông tiền","Nói đến số tiền trong xã hội."],
+ ["ganh đua, giành ưu thế","ganh đua|giành","Quy luật cạnh tranh","cạnh tranh","Nói đến ganh đua."]]);
+PB("2.5","Vai trò của các chủ thể thị trường",[
+ ["trực tiếp tạo ra của cải","tạo ra của cải|cung cấp","Người sản xuất","người sản xuất","LÀM ra."],
+ ["sức mua, định hướng sản xuất","sức mua|định hướng","Người tiêu dùng","tiêu dùng","MUA."],
+ ["kết nối, thông tin","kết nối|cầu nối|môi giới","Chủ thể trung gian","trung gian|thương nhân","NỐI."],
+ ["quản lý, khắc phục khuyết tật","quản lý|khuyết tật|pháp luật","Nhà nước","nhà nước","QUẢN."]]);
+PB("3.2 3.3 3.4 3.5 3.6","Bất biến, khả biến hay cố định, lưu động",[
+ ["vai trò trong việc TẠO RA giá trị thặng dư","tạo ra giá trị thặng dư|vai trò|nguồn gốc","Bất biến và khả biến","bất biến|khả biến","Hỏi AI đẻ ra lãi."],
+ ["cách CHUYỂN giá trị vào sản phẩm, tốc độ chu chuyển","chuyển (dịch )?(giá trị|vào)|chu chuyển|phương thức|dần dần|một lần","Cố định và lưu động","cố định|lưu động","Hỏi chuyển NHANH hay CHẬM."],
+ ["nguyên liệu, nhiên liệu","nguyên liệu|nhiên liệu|vải|xăng","Bất biến VÀ lưu động","lưu động","Không đẻ lãi, nhưng chuyển hết một lần."],
+ ["máy móc, nhà xưởng","máy móc|nhà xưởng|thiết bị","Bất biến VÀ cố định","cố định","Không đẻ lãi, chuyển dần nhiều năm."],
+ ["tiền lương, sức lao động","tiền lương|tiền công|sức lao động","Khả biến VÀ lưu động","khả biến","Đẻ ra lãi, trả hết mỗi kỳ."]]);
+PB("3.3","Ba loại giá trị thặng dư",[
+ ["KÉO DÀI ngày lao động","kéo dài|tăng cường độ|thêm giờ","Tuyệt đối","tuyệt đối","Làm lâu hơn."],
+ ["RÚT NGẮN thời gian cần thiết, năng suất XÃ HỘI","rút ngắn|rút thời gian|năng suất lao động xã hội|giá trị sức lao động|ngày lao động không đổi","Tương đối","tương đối","Cả xã hội giỏi lên."],
+ ["năng suất CÁ BIỆT, một xí nghiệp, tạm thời","cá biệt|một xí nghiệp|một doanh nghiệp|tạm thời|biến tướng|đi trước","Siêu ngạch","siêu ngạch","Một mình mình giỏi hơn."]]);
+PB("3.3 3.4 3.5 3.6","m', M hay p'",[
+ ["TRÌNH ĐỘ, mức độ bóc lột","trình độ|mức độ","Tỷ suất giá trị thặng dư (m')","tỷ suất giá trị thặng dư|m'|trình độ|mức độ","Chia cho v."],
+ ["QUY MÔ bóc lột","quy mô","Khối lượng giá trị thặng dư (M)","khối lượng|quy mô","Nhân với tổng V."],
+ ["HIỆU QUẢ đầu tư, mức doanh lợi","hiệu quả|doanh lợi|nơi đầu tư|sinh lời","Tỷ suất lợi nhuận (p')","tỷ suất lợi nhuận|p'|hiệu quả|doanh lợi","Chia cho cả c + v."]]);
+PB("3.4","Tích tụ hay tập trung tư bản",[
+ ["bằng giá trị thặng dư; tư bản XÃ HỘI TĂNG","giá trị thặng dư|tư bản xã hội tăng|tích lũy","Tích tụ","tích tụ","Tự lớn lên bằng lãi của mình."],
+ ["hợp nhất, sáp nhập; tư bản xã hội KHÔNG ĐỔI","hợp nhất|sáp nhập|có sẵn|không đổi|không tăng","Tập trung","tập trung","Gom cái có sẵn lại."]]);
+PB("3.6","Các loại địa tô",[
+ ["đất TỐT sẵn, vị trí thuận lợi","màu mỡ|tốt|vị trí|thuận lợi|gần","Địa tô chênh lệch 1","chênh lệch (1|I\\b)|tự nhiên","Trời cho."],
+ ["THÂM CANH, đầu tư thêm","thâm canh|đầu tư|phân bón|cải tạo","Địa tô chênh lệch 2","chênh lệch (2|II)|thâm canh","Người làm ra."],
+ ["đất XẤU NHẤT cũng phải nộp","xấu nhất|mọi loại đất|bất kể|độc quyền (sở hữu|tư hữu)","Địa tô tuyệt đối","tuyệt đối","Có chủ thì phải trả."]]);
+PB("3.6","Các hình thức của giá trị thặng dư",[
+ ["nhà tư bản bán hàng, lưu thông","thương nghiệp|bán hàng|khâu lưu thông","Lợi nhuận thương nghiệp","thương nghiệp","Phần cho người bán."],
+ ["người CHO VAY","cho vay|đi vay|vay","Lợi tức","lợi tức","Phần cho người có tiền."],
+ ["chủ ĐẤT","địa chủ|chủ đất|ruộng đất","Địa tô","địa tô","Phần cho người có đất."],
+ ["tư bản BẰNG nhau, ngành KHÁC nhau","bằng nhau|khác nhau|giữa các ngành","Lợi nhuận bình quân","bình quân","Vốn bằng nhau, lãi bằng nhau."]]);
+PB("3.6 2.4 2.7","Cạnh tranh trong ngành hay giữa các ngành",[
+ ["CÙNG ngành, cùng loại hàng hóa","cùng (một )?(ngành|loại)|nội bộ ngành|trong (một )?ngành","Tạo ra giá trị thị trường","giá trị (thị trường|xã hội)|nội bộ|trong ngành","Đua nhau hạ giá trị cá biệt."],
+ ["KHÁC ngành, di chuyển vốn","khác ngành|giữa các ngành|ngành khác|di chuyển|dịch chuyển","Tạo ra lợi nhuận bình quân","bình quân|giữa các ngành","Vốn chạy sang nơi lãi cao."]]);
+PB("4.1 4.2","Các hình thức tổ chức độc quyền",[
+ ["chỉ KÝ THỎA THUẬN giá, sản lượng","thỏa thuận|ký|hiệp nghị|lỏng|thấp nhất","Cácten","các-?ten|cartel","Mới hứa với nhau."],
+ ["chung khâu MUA BÁN","mua bán|lưu thông|ban quản trị chung|đầu mối","Xanhđica","xanh|syndicate","Bán chung, làm riêng."],
+ ["chung cả SẢN XUẤT và mua bán, thành cổ đông","cổ đông|cả sản xuất|sản xuất, tiêu thụ|sản xuất và","Tờrớt","tờ-?rớt|trust","Nhập hẳn thành một."],
+ ["nhiều ngành liên quan; liên kết DỌC","dọc|nhiều ngành|khác ngành","Côngxoócxiom","xoóc|xooc|consortium","Gộp cả chuỗi."]]);
+PB("4.3","Ba biểu hiện của độc quyền nhà nước",[
+ ["CON NGƯỜI đổi ghế, bổ nhiệm","bộ trưởng|bổ nhiệm|nhân sự|hội chủ|lãnh đạo","Kết hợp về nhân sự","nhân sự","Chuyện người."],
+ ["mua lại, quốc hữu hóa, doanh nghiệp nhà nước","mua lại|quốc hữu|doanh nghiệp nhà nước|ngân sách","Sở hữu nhà nước","sở hữu","Chuyện tài sản."],
+ ["thuế, lãi suất, chính sách","thuế|lãi suất|chính sách|công cụ","Điều tiết kinh tế","điều tiết","Chuyện lái nền kinh tế."]]);
+PB("4.2","Xuất khẩu tư bản",[
+ ["TRỰC TIẾP kinh doanh, FDI","xây dựng|xí nghiệp|nhà máy|FDI|quản lý","Đầu tư trực tiếp","trực tiếp","Tự sang mở nhà máy."],
+ ["cho VAY, mua cổ phiếu, ODA","vay|cổ phiếu|trái phiếu|ODA|lợi tức","Đầu tư gián tiếp","gián tiếp","Chỉ đưa tiền."]]);
+PB("5.1","Đảng hay Nhà nước",[
+ ["cương lĩnh, đường lối, chủ trương","cương lĩnh|đường lối|chủ trương|lãnh đạo","Đảng lãnh đạo","đảng|đường lối|cương lĩnh","Chỉ đường."],
+ ["pháp luật, chiến lược, kế hoạch, chính sách","pháp luật|kế hoạch|quy hoạch|quản lý","Nhà nước quản lý","nhà nước|pháp luật","Lái xe."]]);
+PB("5.1","Vai trò của các thành phần kinh tế",[
+ ["CHỦ ĐẠO","chủ đạo","Kinh tế nhà nước","kinh tế nhà nước","Dẫn dắt, mở đường."],
+ ["ĐỘNG LỰC quan trọng","động lực","Kinh tế tư nhân","tư nhân","Đẩy cho chạy nhanh."],
+ ["cùng kinh tế nhà nước làm NỀN TẢNG","nền tảng|cùng với|củng cố","Kinh tế tập thể","tập thể|hợp tác","Làm nền cùng kinh tế nhà nước."]]);
+PB("5.2","Lợi ích nhóm hay nhóm lợi ích",[
+ ["CÙNG ngành, cùng lĩnh vực","cùng ngành|cùng lĩnh vực|hiệp hội","Lợi ích nhóm","^lợi ích nhóm","Cùng nghề đứng chung."],
+ ["KHÁC ngành, khác lĩnh vực","khác ngành|khác lĩnh vực|4 nhà|bốn nhà","Nhóm lợi ích","nhóm lợi ích","Khác nghề bắt tay nhau."]]);
+PB("6.1","Bốn cuộc cách mạng công nghiệp",[
+ ["hơi nước, cơ khí hóa","hơi nước|cơ khí|thoi bay|dệt","Lần thứ nhất","(nhất|lần 1)$|hơi nước|cơ khí","Hơi nước."],
+ ["điện, dây chuyền","điện(?! tử)|dây chuyền|hàng loạt","Lần thứ hai","(hai|lần 2)$|điện(?! tử)|dây chuyền","Điện."],
+ ["máy tính, TỰ ĐỘNG HÓA","máy tính|tự động|công nghệ thông tin|điện tử","Lần thứ ba","(ba|lần 3)$|máy tính|tự động hóa","Máy tính."],
+ ["liên kết thực và ẢO, AI, vạn vật","ảo|AI\\b|trí tuệ nhân tạo|vạn vật|big data|3D","Lần thứ tư","(tư|lần 4)$|ảo|vạn vật|nhân tạo","Thông minh."]]);
+PB("6.2 B6.3","Các mô hình công nghiệp hóa",[
+ ["công nghiệp NHẸ trước; bóc lột, thuộc địa","công nghiệp nhẹ|dệt|thuộc địa|cổ điển","Cổ điển (Anh)","cổ điển|^anh","Từ từ, 60 đến 80 năm."],
+ ["công nghiệp NẶNG trước, kế hoạch hóa","công nghiệp nặng|kế hoạch hóa|mệnh lệnh","Liên Xô","liên xô","Nhà nước ra lệnh."],
+ ["RÚT NGẮN, xuất khẩu, tận dụng lợi thế","rút ngắn|xuất khẩu|thay thế nhập khẩu|đi tắt","Nhật Bản và NICs","nhật|nic","Học nhanh, bán ra ngoài."]]);
+PB("B7.2 7.2","Các mức độ hội nhập",[
+ ["GIẢM một phần thuế","ưu đãi|giảm.*thuế|thấp nhất","Ưu đãi thương mại (PTA)","ưu đãi|PTA","Giảm cho nhau."],
+ ["BỎ thuế với nhau, mỗi nước tự định thuế với bên ngoài","tự do|xóa bỏ|cắt giảm|tự quyết","Khu vực mậu dịch tự do (FTA)","tự do|FTA","Bỏ thuế bên trong."],
+ ["biểu thuế CHUNG với bên ngoài","thuế (quan )?chung|biểu thuế|bên ngoài","Liên minh thuế quan (CU)","thuế quan|\\bCU\\b","Chung thuế bên ngoài."],
+ ["tự do cả VỐN và LAO ĐỘNG","vốn|lao động|di chuyển","Thị trường chung","thị trường chung","Tiền và người đi lại tự do."],
+ ["ĐỒNG TIỀN chung","tiền|ngân hàng trung ương|cao nhất","Liên minh kinh tế - tiền tệ","tiền tệ","Xài chung tiền."]]);
+PB("B7.2 7.2","Mức độ hay hình thức hội nhập",[
+ ["hỏi MỨC ĐỘ","mức độ (nào|của|hội)","PTA, FTA, liên minh, thị trường chung","ưu đãi|tự do|liên minh|thị trường chung","Thân đến đâu."],
+ ["hỏi HÌNH THỨC","(các|đâu là) hình thức","Ngoại thương, đầu tư, dịch vụ quốc tế","đầu tư|ngoại thương|dịch vụ","Làm ăn kiểu gì."]]);
+PB("B7.3 7.2","Tác động của hội nhập",[
+ ["mở rộng, tiếp thu, nâng cao, cơ hội","mở rộng|tiếp thu|nâng cao|cơ hội|tích cực","Tích cực","mở rộng|tiếp thu|nâng cao|tích cực","Được thêm."],
+ ["gay gắt, phụ thuộc, nguy cơ, không công bằng","gay gắt|phụ thuộc|nguy cơ|phá sản|tiêu cực|bãi","Tiêu cực","gay gắt|phụ thuộc|nguy cơ|tiêu cực|không công bằng","Mất hoặc dễ tổn thương."]]);
+/* chữ làm đổi hẳn đáp án, gặp ở bất kỳ câu nào */
+window.CHOT = /KHÔNG|lực lượng sản xuất|tư liệu sản xuất|tư liệu lao động|đối tượng lao động|quan hệ sản xuất|SAI\b|ĐÚNG|không phải|ngoại trừ|(quan trọng|cơ bản|chủ yếu|đặc trưng|cao|thấp|đầu tiên|trực tiếp|sâu xa|rõ|nổi bật|nổi trội|đúng|phổ biến) nhất|trước hết|trực tiếp|gián tiếp|sâu xa|chủ yếu|đặc trưng|quyết định|chủ đạo|động lực|nền tảng|bản chất|thực chất|mục đích|nguồn gốc|nguyên nhân|điều kiện|hình thức|nội dung|quy mô|trình độ|mức độ|hiệu quả|cùng ngành|khác ngành|giống nhau|khác nhau|cá biệt|xã hội cần thiết|tuyệt đối|tương đối|cần thiết|thặng dư|kinh tế thị trường|kinh tế tự nhiên|kinh tế tri thức|cơ chế thị trường|vì sao|vai trò|tích cực|tiêu cực/giu;
+
+</script>
+<script>
 /* VIDEO + NOTE. Video: playlist "Học phần Kinh tế chính trị Mác - Lênin (VMU)" của TS Trần Hoàng Hải, danh sách lấy từ lịch ôn người học gửi.
    XEM(mã, chương, mã YouTube hoặc "", thời lượng, tên, "mục:ý,ý|mục:ý"). Mỗi ý là một ô trống để viết note. Mã bắt đầu bằng "d" là buổi đọc bài (playlist không có video). */
 window.VID = []; window.XEM = (id, ch, yt, len, t, map) => VID.push({ id, ch, yt, len, t, cue: map.split("|").flatMap(x => { const [u, k] = x.split(":"); return k.split(",").map(n => [u, +n]); }) });
@@ -6922,8 +7067,9 @@ function noteHTML(q, chosen){
   if (chosen !== undefined && chosen !== q.a && q.o[chosen]) {
     const D = kwDiff(q), mk = (oi, c) => { const T = q.o[oi].split(/\s+/); return D[oi] && D[oi].size && D[oi].size < T.length ? T.map((w, i) => D[oi].has(i) ? `<mark class="${c}">${esc(w)}</mark>` : esc(w)).join(" ") : esc(q.o[oi]); };
     const other = whoseAnswer(q, chosen);
-    h += `<div class="cmp"><div><b>Đúng</b><p>${mk(q.a, "k")}</p></div><div><b>Bạn chọn</b><p>${mk(chosen, "t")}</p></div></div>${other ? `<p class="cmpn">Câu bạn chọn là đáp án của câu khác: "${esc(other.q)}"</p>` : ""}`;
+    h += `<div class="cmp"><div><b>Đúng</b><p>${mk(q.a, "k")}</p></div><div><b>Bạn chọn</b><p>${mk(chosen, "t")}</p></div></div>`;
   }
+  h += pbHTML(q, chosen);
   if (q.tt && q.e) h += `<div class="ttnho"><b>Hiểu và nhớ câu này</b><p>${esc(q.e)}</p>${q.kieu ? `<p class="ttk"><b>Kiểu ra đề</b> ${esc(window.KIEU[q.kieu])}</p>` : ""}</div>`;
   h += gocQuote(q); const KH = khacSach(q); if (KH) h += `<div class="bgx dn"><b>Hai sách ghi khác nhau</b><p>${hlx(KH)}</p></div>`;
   if (!q.tt && !q.yi && q.yi !== 0 && q.e) h += `<p class="why">${esc(q.e)}</p>`;
@@ -7429,16 +7575,59 @@ function wSpans(id, part, text, mine, cls){
   const T = wtok(text), H = new Set(mine||[]); return `<span class="wt" data-id="${esc(id)}" data-p="${part}">${T.map((w,i) => `<span class="w${H.has(i)?" hl":""}${cls&&cls(i)?" "+cls(i):""}${H.has(i)&&H.has(i+1)?" jn":""}" data-i="${i}">${esc(w)}</span>${i<T.length-1?`<span class="sp"> </span>`:""}`).join("")}</span>`;
 }
 function kwView(id, done){ return KWS[id] || ((done || KWSHOW[id]) && kwHas(kwSaved(id)) ? kwSaved(id) : null); }
+/* ===== CHỮ QUYẾT ĐỊNH: nhìn chữ nào trong đề để chọn (data/pb.js) ===== */
+const PBC = {};
+function pbOf(q){
+  if (q.id in PBC) return PBC[q.id]; let best = null;
+  if (!q.tpl && !q.gap && !q.mt) (window.PBG || []).forEach(G => {
+    const k = q.un || q.s || ""; if (!G.un.split(" ").some(p => k === p || k.startsWith(p + ".") || q.s === p || (k[0] === "T" && k.slice(2).startsWith(p)))) return;
+    const right = q.o[q.a]; const hit = G.r.map((r, i) => r.o.test(right) && r.q.test(q.q) ? i : -1).filter(i => i >= 0), inO = G.r.filter(r => q.o.some(o => r.o.test(o))).length;
+    const neg = /KHÔNG|SAI\b|không phải|ngoại trừ/.test(q.q); const sc = (hit.length && !neg ? 3 : 0) + inO; if (inO < 2 || sc < 3) return;
+    if (!best || sc > best.sc) best = { G, hit:neg ? [] : hit, sc };
+  });
+  return PBC[q.id] = best;
+}
+function cuIdx(q){
+  const T = wtok(q.q), out = new Set(); let p = 0; const pos = T.map(w => { const i = q.q.indexOf(w, p); p = i + w.length; return [i, p]; });
+  const mark = re => { const g = new RegExp(re.source, re.flags.includes("g") ? re.flags : re.flags + "g"); let m; while ((m = g.exec(q.q))) { if (!m[0]) { g.lastIndex++; continue; } pos.forEach((x, i) => { if (x[0] < m.index + m[0].length && x[1] > m.index) out.add(i); }); } };
+  const B = pbOf(q); if (B) B.hit.forEach(i => { const m = B.G.r[i].q.exec(q.q); if (m && m[0].length < 34) mark(B.G.r[i].q); });
+  if (window.CHOT) mark(window.CHOT); return out.size > T.length * .5 ? new Set() : out;
+}
+let ALTX = null;
+function altQ(q, oi){ /* câu khác cùng chương có đáp án đúng chính là phương án này */
+  if (!ALTX) { ALTX = {}; QBANK.forEach(x => { if (x.tpl || x.gap || x.mt || !x.o || /KHÔNG|SAI\b|không (phải|đúng)|ngoại trừ|Nhận định nào|ý nào|điền vào|\.\.\./.test(x.q) || x.q.length < 22) return; const k = nmA(x.o[x.a]); if (k.length > 7 && !/^(cả |a,|đúng|sai|có |không|tăng|giảm)/i.test(x.o[x.a])) (ALTX[k] = ALTX[k] || []).push(x); }); }
+  const L = (ALTX[nmA(q.o[oi])] || []).filter(x => x.id !== q.id && x.ch === q.ch && x.q !== q.q); return L.find(x => x.un === q.un) || L[0] || null;
+}
+function pbHTML(q, chosen){
+  const B = pbOf(q); let h = "";
+  if (B) h += `<div class="pb"><b>Nhìn chữ nào để chọn</b><small>${esc(B.G.t)}</small>${B.G.r.map((r, i) => `<div class="pbr ${B.hit.includes(i) ? "on" : ""}"><span>Đề có: ${esc(r.s)}</span><strong>${esc(r.a)}</strong><em>${esc(r.e)}</em></div>`).join("")}</div>`;
+  const L = q.tpl ? [] : q.o.map((o, i) => i === q.a ? null : [o, altQ(q, i)]).filter(x => x && x[1]);
+  if (L.length) h += `<div class="pb"><b>Đổi đề thì đổi đáp án</b><small>Phương án sai ở câu này là đáp án đúng khi đề hỏi khác đi</small>${L.map(x => `<div class="pbr"><span>Nếu đề hỏi: ${esc(x[1].q)}</span><strong>${esc(x[0])}</strong></div>`).join("")}</div>`;
+  return h;
+}
+/* bài tập: chỉ cho dấu hiệu, người học gọi tên */
+let PBS = null;
+const pbList = ch => PBG.flatMap((G, g) => (!ch || G.un.split(" ").some(p => p.replace("B", "")[0] === String(ch))) ? G.r.map((r, i) => [g, i]) : []);
+function pbPage(){
+  const chs = [1,2,3,4,5,6,7];
+  if (!PBS) return `<section class="card hero"><h1 style="margin:0 0 8px">Tập phân biệt</h1><p style="max-width:56ch">Web chỉ đưa dấu hiệu trong đề, bạn gọi tên. Không có câu hỏi cũ nên không nhớ mặt đáp án được.</p><div class="row" style="margin-top:14px"><button class="btn pink" data-act="pb-go" data-ch="0">Trộn tất cả, ${pbList(0).length} dấu hiệu</button>${chs.map(c => `<button class="btn" data-act="pb-go" data-ch="${c}">Chương ${c}</button>`).join("")}</div></section>
+  <div class="blist">${PBG.map(G => `<details class="card"><summary><span class="serif">${esc(G.t)}</span><small>${G.r.length} dấu hiệu</small></summary><div class="pb" style="margin-top:12px">${G.r.map(r => `<div class="pbr"><span>Đề có: ${esc(r.s)}</span><strong>${esc(r.a)}</strong><em>${esc(r.e)}</em></div>`).join("")}</div></details>`).join("")}</div>`;
+  if (PBS.i >= PBS.L.length) return `<section class="card"><h2>Xong, đúng ${PBS.ok}/${PBS.n}</h2><p>Dấu hiệu làm sai đã được hỏi lại đến khi đúng.</p><div class="row"><button class="btn pink" data-act="pb-go" data-ch="${PBS.ch}">Làm lại</button><button class="btn" data-act="pb-x">Chọn phần khác</button></div></section>`;
+  const [g, i] = PBS.L[PBS.i], G = PBG[g], r = G.r[i], O = PBS.O || (PBS.O = shuffle([...new Set(G.r.map(x => x.a))])), c = PBS.c;
+  return `<div class="qz"><div class="row between"><div><b>Tập phân biệt</b> <small>· ${PBS.i + 1}/${PBS.L.length}</small></div><button class="btn sm ghost" data-act="pb-x">Kết thúc</button></div>
+  <section class="card" style="margin-top:12px"><small>${esc(G.t)}</small><div class="qtext">Đề có: ${esc(r.s)}. Chọn gì?</div><div class="opts ${c ? "done" : ""}">${O.map((o, k) => `<button class="opt ${c ? o === r.a ? "right" : o === c ? "wrong" : "" : ""}" data-act="pb-an" data-k="${k}"><span class="L">${"ABCDEF"[k]}</span><span>${esc(o)}</span></button>`).join("")}</div>${c ? `<div class="ttnho"><b>${c === r.a ? "Đúng rồi" : "Chưa đúng, lát nữa web hỏi lại"}</b><p>Thấy "${esc(r.s)}" thì chọn <b>${esc(r.a)}</b>. ${esc(r.e)}</p></div>` : ""}</section>
+  <div class="qbar"><span></span><button class="btn pink" data-act="pb-next" ${c ? "" : "disabled"}>Tiếp →</button></div></div>`;
+}
 function stemHTML(q, done){
-  const v = kwView(q.id, done); if (!done) return wSpans(q.id, "q", q.q, v && v.q);
-  const au = new Set([].concat(...kwAuto(q))); return wSpans(q.id, "q", q.q, v && v.q, i => au.has(i) ? "au" : "");
+  const v = kwView(q.id, done); const cu = CFG.nocu || (!done && SES && SES.mode === "exam" && ROUTE[0] === "quiz") ? new Set() : cuIdx(q); if (!done) return wSpans(q.id, "q", q.q, v && v.q, i => cu.has(i) ? "cu" : "");
+  const au = new Set([].concat(...kwAuto(q))); return wSpans(q.id, "q", q.q, v && v.q, i => (au.has(i) ? "au " : "") + (cu.has(i) ? "cu" : ""));
 }
 function optHTML(q, oi, done){ const v = kwView(q.id, done); const D = done ? kwDiff(q)[oi] : null; return wSpans(q.id, "o"+oi, q.o[oi], v && v.o && v.o[oi], D ? (i => D.has(i) ? "df" : "") : null); }
 function kwBar(q, done, exam){
   const old = kwHas(kwSaved(q.id)) && !KWS[q.id]; const any = kwHas(KWS[q.id]);
   if (done) { const A = kwAuto(q), v = kwView(q.id, true), M = new Set((v && v.q) || []); const hit = A.filter(a => a.some(i => M.has(i))).length; const diff = kwDiff(q).some(s => s.size);
     return `<div class="kwnote">${A.length ? (M.size ? `<b>Bạn tô trúng ${hit}/${A.length} từ khóa của đề.</b>` : `<b>Đề có ${A.length} từ khóa, đang được gạch chân.</b>`) : ""}${diff ? `<span>Chữ gạch chân trong phương án là chỗ đề tráo.</span>` : ""}<div class="row">${A.length && hit < A.length ? `<button class="btn sm" data-act="kw-take" data-id="${q.id}">Tô luôn phần bỏ sót</button>` : ""}${v ? `<a class="btn sm ghost" href="#/kw">Đã lưu vào thẻ từ khóa</a>` : ""}</div></div>`; }
-  return `<div class="kwbar"><span class="kwtip">${any ? "Giờ chọn đáp án" : "Chạm vào từ khóa để tô"}</span><button class="chip ${PEN?"on":""}" data-act="kw-pen">Tô cả phương án</button>${exam ? "" : `<button class="chip ${CFG.slow?"on":""}" data-act="kw-slow">Đọc kỹ</button>`}${any ? `<button class="chip" data-act="kw-clear" data-id="${q.id}">Xóa tô</button>` : ""}${old && !KWSHOW[q.id] && !exam ? `<button class="chip" data-act="kw-old" data-id="${q.id}">Xem từ đã tô lần trước</button>` : ""}</div>`;
+  return `<div class="kwbar"><span class="kwtip">${any ? "Giờ chọn đáp án" : "Chạm vào từ khóa để tô"}</span><button class="chip ${PEN?"on":""}" data-act="kw-pen">Tô cả phương án</button>${exam ? "" : `<button class="chip ${CFG.nocu?"":"on"}" data-act="cu-tog">Tô chữ quyết định</button><button class="chip ${CFG.che?"on":""}" data-act="che-tog">Che đáp án</button>`}${any ? `<button class="chip" data-act="kw-clear" data-id="${q.id}">Xóa tô</button>` : ""}${old && !KWSHOW[q.id] && !exam ? `<button class="chip" data-act="kw-old" data-id="${q.id}">Xem từ đã tô lần trước</button>` : ""}</div>`;
 }
 const kwLocked = (q, done, exam) => CFG.slow && !exam && !done && !(KWS[q.id] && KWS[q.id].q.length);
 function kwSet(id, part, idxs, on){
@@ -7470,8 +7659,9 @@ document.addEventListener("pointerup", () => {
 });
 document.addEventListener("click", e => { if (PEN && e.target.closest && e.target.closest(".opt .w")) { e.preventDefault(); e.stopPropagation(); } }, true);
 document.addEventListener("keydown", e => { if (e.key.toLowerCase() === "h" && ROUTE[0] === "quiz" && !e.ctrlKey && !e.metaKey && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) ACT["kw-pen"](); });
+let CHE = "";
 const kwBox = (q, done, exam) => `<div class="kwbox" data-id="${q.id}" data-x="${exam?1:0}">${kwBar(q, done, exam)}</div>`;
-const kwGate = (q, done, exam, html) => `<div class="kwlock ${kwLocked(q, done, exam)?"on":""}" data-id="${q.id}">${html}</div>`;
+const kwGate = (q, done, exam, html) => CFG.che && !exam && !done && CHE !== q.id ? `<div class="che"><p>Tự trả lời trong đầu trước. Đừng dựa vào phương án để nhớ.</p><button class="btn blue" data-act="che-mo" data-id="${q.id}">Hiện phương án</button></div>` : `<div class="kwlock ${kwLocked(q, done, exam)?"on":""}" data-id="${q.id}">${html}</div>`;
 /* ---------- Thẻ từ khóa: từ khóa trong đề gợi ra chữ quyết định trong đáp án ---------- */
 const kwList = () => Object.keys(S.kw||{}).filter(id => QMAP[id] && !QMAP[id].gap && kwHas(S.kw[id]));
 const kwDue = () => { const e = endToday(); return kwList().filter(id => (S.kw[id].due||0) <= e); };
@@ -7501,8 +7691,8 @@ function go(h){ if (location.hash === h) render(); else location.hash = h; }
 window.addEventListener("hashchange", render);
 function render(){
   const h = (location.hash || "#/home").slice(2).split("/"); ROUTE = h;
-  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.r === (["quiz","result"].includes(h[0]) ? (SES && (SES.vid || SES.nd) ? "nd" : "de") : ["practice","calc","tt","kho","gt"].includes(h[0]) ? "de" : ["bai","learn","xem","flash","sec"].includes(h[0]) ? "nd" : h[0])));
-  const P = { nd:xemPage, xem:xemPage, gt:gtPage, truyen:truyenPage, home, plan, learn:xemPage, lesson, kw:kwPage, noi:joinPage, sec:section, bai:baiPage, tt:ttPage, de:dePage, flash, kho:khoPage, practice, quiz, result, calc, wrong, settings }[h[0]] || home;
+  document.querySelectorAll("#nav a").forEach(a => a.classList.toggle("on", a.dataset.r === (["quiz","result"].includes(h[0]) ? (SES && (SES.vid || SES.nd) ? "nd" : "de") : ["practice","calc","tt","kho","gt","pb"].includes(h[0]) ? "de" : ["bai","learn","xem","flash","sec"].includes(h[0]) ? "nd" : h[0])));
+  const P = { pb:pbPage, nd:xemPage, xem:xemPage, gt:gtPage, truyen:truyenPage, home, plan, learn:xemPage, lesson, kw:kwPage, noi:joinPage, sec:section, bai:baiPage, tt:ttPage, de:dePage, flash, kho:khoPage, practice, quiz, result, calc, wrong, settings }[h[0]] || home;
   const main = $("#main"); main.innerHTML = P(h); main.focus({preventScroll:true});
   if (!(h[0]==="quiz")) window.scrollTo(0,0);
   if (P.after) P.after(h);
@@ -7833,6 +8023,7 @@ function dePage(){
   <div class="progress" style="margin:10px 0"><span style="width:${pctf(seen, all)}%"></span></div>
   <p>${need ? `Còn khoảng <b>${need} đề</b> nữa là gặp hết. Mỗi ngày làm <b>${per} đề</b> thì kịp trước ngày thi.` : "Bạn đã gặp hết các ý. Từ giờ đề ưu tiên câu cần nhắc lại và câu chưa làm."}</p>
   <div class="row" style="margin-top:12px"><button class="btn pink" data-act="de-go">Làm đề, xem giải thích ngay</button><button class="btn" data-act="de-go" data-x="1">Làm như thi thật, 50 phút</button></div></section>
+  <section class="card"><h3>Tập phân biệt</h3><p>Web chỉ đưa dấu hiệu trong đề, bạn gọi tên: khi nào chọn công cụ lao động, khi nào chọn người lao động.</p><div class="row"><a class="btn blue" href="#/pb">Vào tập</a></div></section>
   <section class="card ttcard"><h3>★ Đề trọng tâm</h3><p>${QBANK.filter(q => q.tt).length} câu soạn theo các ý và kiểu hỏi hay gặp trong đề. Có dải vàng "Câu trọng tâm" ở đầu câu, kèm lời giải để nhớ. Mỗi đề 40 câu ở trên cũng trộn sẵn tới 10 câu loại này.</p><p class="muted">Đã làm ${QBANK.filter(q => q.tt && S.ans[q.id]).length}/${QBANK.filter(q => q.tt).length} câu.</p><div class="row"><button class="btn yel" data-act="tt-de">Làm 40 câu trọng tâm</button><a class="btn" href="https://www.ontapvnu.com/subject?subject=political-economy&view=real-exam" target="_blank" rel="noopener">Mở 65 câu gốc trên OntapVNU</a></div></section>
   <section class="card"><h3>Web tự nhắc lại thế nào</h3><ul class="bgl"><li>Sai câu nào, câu đó <mark class="k">quay lại sau 3 câu</mark>, đáp án đổi chỗ.</li><li>Một câu khác hỏi <mark class="k">cùng ý đó</mark> hiện thêm sau vài câu, để bạn nhớ ý chứ không nhớ mặt câu.</li><li>Hôm sau câu sai <mark class="k">nằm sẵn trong đề mới</mark>. Đúng rồi thì giãn ra 2, 4, 7 ngày.</li><li>Câu còn yếu được nhắc lại chậm nhất vào 4/1, trước ngày thi.</li></ul><p class="muted">Hôm nay có ${due} câu cần nhắc lại. Mỗi đề lấy tối đa 12 câu trong số này.</p>${due ? `<div class="row"><button class="btn yel" data-act="srs-go">Chỉ ôn ${Math.min(50, due)} câu cần nhắc lại</button></div>` : ""}</section>
   <section class="card"><h3>Luyện thêm</h3><div class="row"><a class="btn" href="#/tt">Trọng tâm đề thi</a><button class="btn" data-act="calc-all">20 bài tính toán</button><button class="btn" data-act="de600">Bộ 600 câu</button><a class="btn" href="#/calc">Công thức và bài mẫu</a><a class="btn" href="#/practice">Tự chọn bộ câu</a><a class="btn" href="#/wrong">Sổ câu sai</a></div></section>
@@ -8015,6 +8206,13 @@ const ACT = {
   "ls-rate"(el){ LES.wr[+el.dataset.i] = +el.dataset.k; keep(); },
   "ls-quiz"(el){ const id = el.dataset.s || LES.id; startSession(lsQuizIds(id), { title:"Chốt bài " + id, lesson:id }); },
   "kw-pen"(){ PEN = !PEN; document.body.classList.toggle("pen", PEN); document.querySelectorAll('[data-act="kw-pen"]').forEach(b => b.classList.toggle("on", PEN)); $("#toast").classList.remove("on"); if (PEN) toast("Đang tô phương án. Bấm lại nút này để chọn đáp án"); },
+  "pb-go"(el){ const ch = +el.dataset.ch, L = shuffle(pbList(ch)).slice(0, 30); PBS = { ch, L, n:L.length, i:0, ok:0 }; keep(); window.scrollTo(0, 0); },
+  "pb-x"(){ PBS = null; keep(); },
+  "pb-an"(el){ if (PBS.c) return; const x = PBS.L[PBS.i], r = PBG[x[0]].r[x[1]]; PBS.c = PBS.O[+el.dataset.k]; if (PBS.c === r.a) { if (PBS.i < PBS.n) PBS.ok++; } else PBS.L.push(x); keep(); },
+  "pb-next"(){ PBS.i++; PBS.c = null; PBS.O = null; keep(); window.scrollTo(0, 0); },
+  "cu-tog"(){ CFG.nocu = !CFG.nocu; saveCfg(); keep(); },
+  "che-tog"(){ CFG.che = !CFG.che; CHE = ""; saveCfg(); keep(); },
+  "che-mo"(el){ CHE = el.dataset.id; keep(); },
   "kw-slow"(){ CFG.slow = !CFG.slow; saveCfg(); if (CFG.slow) toast("Tô ít nhất 1 từ khóa thì phương án mới hiện"); keep(); },
   "kw-clear"(el){ const id = el.dataset.id; delete KWS[id]; if (S.kw && S.kw[id]) { S.kw[id] = { q:[], o:{}, t:now() }; save(); } keep(); },
   "kw-old"(el){ KWSHOW[el.dataset.id] = true; keep(); },
@@ -8121,7 +8319,7 @@ document.addEventListener("keydown", e => {
   if (ROUTE[0] !== "quiz" || !SES || /INPUT|TEXTAREA/.test(document.activeElement.tagName)) return;
   const cq = QMAP[SES.ids[SES.i]]; if (cq && cq.gap) { if (e.key === "Enter" || e.key === "ArrowRight") { e.preventDefault(); if (SES.gres[cq.id] || SES.mode === "exam") ACT.next(); else ACT["gap-check"](); } else if (e.key === "ArrowLeft") ACT.prev(); return; }
   const k = e.key.toLowerCase(); const map = { "1":0,"2":1,"3":2,"4":3,"a":0,"b":1,"c":2,"d":3 };
-  if (k in map) { if (document.querySelector(".kwlock.on")) { toast("Tô 1 từ khóa trong đề trước"); return; } const b = document.querySelectorAll(".opt")[map[k]]; if (b) b.click(); }
+  if (k in map) { if (document.querySelector(".che")) { document.querySelector(".che button").click(); return; } if (document.querySelector(".kwlock.on")) { toast("Tô 1 từ khóa trong đề trước"); return; } const b = document.querySelectorAll(".opt")[map[k]]; if (b) b.click(); }
   else if (k === "enter" || k === "arrowright") { ACT.next(); } else if (k === "arrowleft") ACT.prev();
 });
 
@@ -8294,7 +8492,7 @@ $("#chatInput").addEventListener("keydown", e => { if (e.key === "Enter" && !e.s
 /* ========== BOOT ========== */
 render();
 if (CFG.gh.token) syncNow(); if (CFG.code) cloudSync(); else if (!CFG.gh.token) setSync("Bật đồng bộ 2 máy", "");
-window.KTCT = {VID,VMAP,xemQs,xemCalc,cuePts,ptS,noteTu, deIds, G26, khacSach, ideaLeft, gocQuote, sents, TTAM, ttPool, mockIds, UN, UN_ORDER, baiPage, noteHTML, ACT, QBANK, QMAP, S: () => S, TOTAL, gapGrade, simScore, normA, dueList, boxStats, PLAN, record, LESSONS, LS_CORE, lsSchedule, kwAuto, kwDiff, kwDue, cloudSync, CFG: () => CFG, CS, packS, unpackS, LES: () => LES, SES: () => SES };
+window.KTCT = {altQ,startSession,pbOf,cuIdx,whoseAnswer,VID,VMAP,xemQs,xemCalc,cuePts,ptS,noteTu, deIds, G26, khacSach, ideaLeft, gocQuote, sents, TTAM, ttPool, mockIds, UN, UN_ORDER, baiPage, noteHTML, ACT, QBANK, QMAP, S: () => S, TOTAL, gapGrade, simScore, normA, dueList, boxStats, PLAN, record, LESSONS, LS_CORE, lsSchedule, kwAuto, kwDiff, kwDue, cloudSync, CFG: () => CFG, CS, packS, unpackS, LES: () => LES, SES: () => SES };
 })();
 
 </script>
